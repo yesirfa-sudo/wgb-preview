@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordering guide · wGB◇</title>
+  <meta name="description" content="How a wGB◇ Call of Duty Mobile order moves from the template listing to Telegram.">
+  <link rel="canonical" href="https://codm.cheap/guide.html">
+  <meta name="theme-color" content="#08090e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="guide">
+  <div id="chrome-header"></div>
+  <main id="main-content">
+    <div class="container page-wrap prose">
+      <header class="page-hero">
+        <p class="eyebrow">Guide</p>
+        <h1>How to use this shop</h1>
+        <p class="lede">Two readers land here: a buyer rehearsing an order, and you, editing the template.</p>
+      </header>
+      <h2>If you are buying</h2>
+      <ol>
+        <li>Open Services and pick one of CODM Service 1–7, or whatever you renamed it to.</li>
+        <li>Choose a tier and a quantity. Add it to the cart or use Buy now.</li>
+        <li>On checkout, leave your in-game name and Telegram handle.</li>
+        <li>Read the payment note. This template does not charge you.</li>
+        <li>Message <a href="https://t.me/Zycaan" target="_blank" rel="noopener noreferrer">@Zycaan</a> with the rehearsal order id if you want a human to look at it.</li>
+      </ol>
+      <h2>If you own the shop</h2>
+      <ol>
+        <li>Edit brand, email, Telegram, and the vouch link in <code>js/config.js</code>.</li>
+        <li>Rewrite each service’s <code>name</code>, <code>price</code>, and <code>blurb</code> in the products list. The photos are <code>assets/collection/codm-1.jpg</code> through <code>codm-7.jpg</code>.</li>
+        <li>Drop a real image on <code>assets/</code> and set <code>image</code> to that path.</li>
+        <li>Replace <code>payments.start</code> when you connect Tebex. Until then the button is a rehearsal.</li>
+        <li>Rewrite the terms, privacy, and refund drafts before money moves.</li>
+      </ol>
+      <p>Write your own service descriptions. Do not paste another shop’s text into this config.</p>
+      <p><a class="btn btn-primary" href="index.html#catalog">Back to the catalog</a></p>
+    </div>
+  </main>
+  <div id="chrome-footer"></div>
+  <div id="chrome-overlays"></div>
+  <script src="js/config.js"></script>
+  <script src="js/chrome.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

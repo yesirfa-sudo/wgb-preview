@@ -1,70 +1,153 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>wGB◇ | CODM Services</title>
-<style>
-:root{--bg:#0b0d12;--card:#141821;--line:#232a36;--txt:#e8ecf3;--mut:#8b95a7;--acc:#7c5cff;--acc2:#22d3ee}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:#0b0d12cc;border-bottom:1px solid var(--line)}
-.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
-.logo{font-weight:800;font-size:22px}.logo span{color:var(--acc)}
-.links{display:flex;gap:26px;color:var(--mut)}.links a:hover{color:var(--txt)}
-.btn{background:linear-gradient(90deg,var(--acc),var(--acc2));padding:10px 18px;border-radius:10px;font-weight:600;border:0;color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #7c5cff55}
-.hero{max-width:1200px;margin:auto;padding:90px 20px 60px;text-align:center}
-.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.05;animation:up .8s ease}
-.hero h1 b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;color:transparent}
-.hero p{color:var(--mut);max-width:620px;margin:18px auto 30px;animation:up 1s ease}
-@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.stats{display:flex;justify-content:center;gap:40px;margin-top:40px;color:var(--mut)}.stats b{display:block;color:var(--txt);font-size:24px}
-section{max-width:1200px;margin:auto;padding:50px 20px}h2{font-size:30px;margin-bottom:20px}
-.tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}.tab{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mut);cursor:pointer;transition:.2s}
-.tab.on,.tab:hover{background:var(--acc);border-color:var(--acc);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-6px);border-color:var(--acc)}
-.img{height:200px;background:radial-gradient(circle at 30% 30%,#7c5cff66,transparent 60%),radial-gradient(circle at 70% 70%,#22d3ee55,transparent 60%),#10131a;display:grid;place-items:center;font-weight:800;font-size:28px}
-.body{padding:16px}.body p{color:var(--mut);font-size:14px;margin:6px 0 14px}.row{display:flex;justify-content:space-between;align-items:center}.price{font-size:20px;font-weight:700}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:600}.faq details p{color:var(--mut);margin-top:10px}
-.vouch{background:linear-gradient(135deg,#7c5cff22,#22d3ee22);border:1px solid var(--line);border-radius:16px;padding:30px;text-align:center}
-footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:30px;font-size:14px}
-.drawer{position:fixed;top:0;right:-380px;width:360px;height:100%;background:var(--card);border-left:1px solid var(--line);padding:24px;transition:right .35s ease;z-index:20}
-.drawer.open{right:0}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--acc);padding:12px 20px;border-radius:10px;transition:.3s}.toast.show{transform:translateX(-50%) translateY(0)}
-@media(max-width:700px){.links{display:none}}
-</style></head><body>
-<header><div class="nav"><div class="logo">wGB<span>◇</span></div>
-<nav class="links"><a href="#shop">Shop</a><a href="#vouches">Vouches</a><a href="#faq">FAQ</a><a href="https://t.me/Zycaan">Support</a></nav>
-<button class="btn" onclick="cart()">Cart (<span id="n">0</span>)</button></div></header>
-<div class="hero"><h1>Premium <b>CODM Services</b><br>Fast. Safe. Trusted.</h1>
-<p>wGB◇ delivers Call of Duty Mobile in-game services with instant support and hundreds of verified vouches on Telegram.</p>
-<a class="btn" href="#shop">Browse Services</a>
-<div class="stats"><div><b>Since 2020</b>In business</div><div><b>24/7</b>Support</div><div><b>100%</b>Vouched</div></div></div>
-<section id="shop"><h2>Services</h2>
-<div class="tabs"><div class="tab on">All</div><div class="tab">CODM</div><div class="tab">Boosting</div><div class="tab">Other</div></div>
-<div class="grid"><div class="card"><div class="img" style="background:url(img/placeholder-1.jpg) center/cover"></div><div class="body"><h3>CODM Service 1</h3>
-<p>Edit this product's name, description and price.</p>
-<div class="row"><span class="price">$0.00</span><button class="btn" onclick="add('CODM Service 1')">Add to cart</button></div></div></div><div class="card"><div class="img" style="background:url(img/placeholder-2.jpg) center/cover"></div><div class="body"><h3>CODM Service 2</h3>
-<p>Edit this product's name, description and price.</p>
-<div class="row"><span class="price">$0.00</span><button class="btn" onclick="add('CODM Service 2')">Add to cart</button></div></div></div><div class="card"><div class="img" style="background:url(img/placeholder-3.jpg) center/cover"></div><div class="body"><h3>CODM Service 3</h3>
-<p>Edit this product's name, description and price.</p>
-<div class="row"><span class="price">$0.00</span><button class="btn" onclick="add('CODM Service 3')">Add to cart</button></div></div></div><div class="card"><div class="img" style="background:url(img/placeholder-4.jpg) center/cover"></div><div class="body"><h3>CODM Service 4</h3>
-<p>Edit this product's name, description and price.</p>
-<div class="row"><span class="price">$0.00</span><button class="btn" onclick="add('CODM Service 4')">Add to cart</button></div></div></div><div class="card"><div class="img" style="background:url(img/placeholder-5.jpg) center/cover"></div><div class="body"><h3>CODM Service 5</h3>
-<p>Edit this product's name, description and price.</p>
-<div class="row"><span class="price">$0.00</span><button class="btn" onclick="add('CODM Service 5')">Add to cart</button></div></div></div><div class="card"><div class="img" style="background:url(img/placeholder-6.jpg) center/cover"></div><div class="body"><h3>CODM Service 6</h3>
-<p>Edit this product's name, description and price.</p>
-<div class="row"><span class="price">$0.00</span><button class="btn" onclick="add('CODM Service 6')">Add to cart</button></div></div></div><div class="card"><div class="img" style="background:url(img/placeholder-7.jpg) center/cover"></div><div class="body"><h3>CODM Service 7</h3>
-<p>Edit this product's name, description and price.</p>
-<div class="row"><span class="price">$0.00</span><button class="btn" onclick="add('CODM Service 7')">Add to cart</button></div></div></div></div></section>
-<section id="vouches"><div class="vouch"><h2>Real proof, every order</h2><p style="color:var(--mut);margin-bottom:18px">Customers post payment and delivery proof in our Telegram vouch channel.</p><a class="btn" href="https://t.me/Zycaan">View Vouches on Telegram</a></div></section>
-<section id="faq" class="faq"><h2>FAQ</h2>
-<details><summary>How fast is delivery?</summary><p>Most orders are handled within minutes once payment is confirmed.</p></details>
-<details><summary>How do I get support?</summary><p>Message @Zycaan on Telegram any time.</p></details>
-<details><summary>What payment methods do you accept?</summary><p>Placeholder: update with your accepted methods.</p></details></section>
-<footer>© 2026 wGB◇ · codm.cheap · Telegram @Zycaan</footer>
-<div class="drawer" id="d"><h2>Your Cart</h2><p id="c" style="color:var(--mut);margin:16px 0">Cart is empty.</p><button class="btn" onclick="cart()">Close</button></div>
-<div class="toast" id="t">Added to cart</div>
-<script>let n=0;function add(name){n++;document.getElementById('n').textContent=n;document.getElementById('c').textContent=n+' item(s) in cart, last added: '+name;const t=document.getElementById('t');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1500)}
-function cart(){document.getElementById('d').classList.toggle('open')}
-document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tab').forEach(y=>y.classList.remove('on'));x.classList.add('on')})</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wGB◇ · CODM services</title>
+  <meta name="description" content="wGB◇ runs Call of Duty Mobile services from codm.cheap and coordinates orders on Telegram. This template includes one editable placeholder listing.">
+  <link rel="canonical" href="https://codm.cheap/">
+  <meta name="theme-color" content="#08090e">
+  <meta property="og:title" content="wGB◇ · CODM services">
+  <meta property="og:description" content="Call of Duty Mobile services, coordinated on Telegram. One placeholder listing, ready to duplicate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codm.cheap/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <div id="chrome-header"></div>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow" id="hero-eyebrow">codm.cheap</p>
+        <h1>
+          <span class="hero-kicker" id="hero-word">Rank help</span>
+          <span class="hero-line" id="hero-line">For Call of Duty Mobile</span>
+        </h1>
+        <p class="lede" id="hero-sub">A small desk for Call of Duty Mobile services. Browse the template listing, rehearse the cart, and reach @Zycaan on Telegram.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Browse services</a>
+          <a class="btn btn-ghost" href="https://t.me/Zycaan" target="_blank" rel="noopener noreferrer">Message @Zycaan</a>
+        </div>
+        <div class="chips" id="hero-chips">
+          <span class="chip">CODM desk</span>
+          <span class="chip">Telegram handoff</span>
+          <span class="chip">Proof channel</span>
+          <span class="chip">One-file config</span>
+        </div>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>CODM services</span><span>Telegram @Zycaan</span><span>Rank help</span><span>Camo routes</span><span>Loadout notes</span><span>Battle pass</span><span>Proof channel</span><span>Edit config.js</span>
+        <span>CODM services</span><span>Telegram @Zycaan</span><span>Rank help</span><span>Camo routes</span><span>Loadout notes</span><span>Battle pass</span><span>Proof channel</span><span>Edit config.js</span>
+      </div>
+    </div>
+    <div class="container">
+      <div class="stat-row" id="stats">
+        <div><strong>CODM</strong><span>Primary game</span></div>
+        <div><strong>24/7</strong><span>Telegram desk</span></div>
+        <div><strong>Manual</strong><span>Delivery style</span></div>
+        <div><strong>7</strong><span>Collection services</span></div>
+      </div>
+    </div>
+    <section class="section reveal" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Seven CODM services</h2>
+          </div>
+          <p id="catalog-count" class="muted"></p>
+        </div>
+        <div class="catalog-bar">
+          <div class="tabs" id="category-tabs" role="tablist" aria-label="Service categories"></div>
+          <div class="catalog-tools">
+            <label class="field">Search
+              <input id="catalog-search" type="search" placeholder="Try rank, camo, placeholder">
+            </label>
+            <label class="field">Sort
+              <select id="catalog-sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="name">Name</option>
+              </select>
+            </label>
+            <label class="field">Stock
+              <select id="catalog-stock">
+                <option value="all">All listings</option>
+                <option value="available">Available only</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <p id="catalog-empty" class="empty" hidden>Nothing in this tab yet. The template listing sits under Rank progress. Add a product with this category id in js/config.js and it will land here.</p>
+        <p class="editor-note">Shop owners: names, prices, and descriptions are in <code>js/config.js</code>. Each card uses one photo in <code>assets/collection/</code> (codm-1.jpg through codm-7.jpg).</p>
+      </div>
+    </section>
+    <section class="section reveal" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How an order moves</p>
+            <h2>From the card to Telegram</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step"><span>01</span><h3>Pick a service</h3><p class="muted">Choose the template listing and a tier. Swap the copy for the real offer when you are ready.</p></article>
+          <article class="step"><span>02</span><h3>Rehearse checkout</h3><p class="muted">The form collects an in-game name and Telegram. Payment stays paused until you connect a provider.</p></article>
+          <article class="step"><span>03</span><h3>Confirm on Telegram</h3><p class="muted">@Zycaan confirms the slot, the price, and what will actually be delivered.</p></article>
+          <article class="step"><span>04</span><h3>Post the proof</h3><p class="muted">After a real job, buyers drop payment and completion notes in the vouch channel.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section reveal" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Vouches</p>
+            <h2>Proof lives on Telegram</h2>
+          </div>
+          <a class="btn btn-ghost btn-small" href="vouches.html">Open the vouch page</a>
+        </div>
+        <div class="review-grid" id="review-row"></div>
+      </div>
+    </section>
+    <section class="section reveal" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2>Before you write to the desk</h2>
+          </div>
+          <a class="btn btn-ghost btn-small" href="faq.html">All questions</a>
+        </div>
+        <div id="faq-preview"></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <p class="eyebrow">codm.cheap</p>
+          <h2>Talk to the desk</h2>
+          <p class="lede">Orders are coordinated with @Zycaan. The email below is a placeholder until you confirm it.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/Zycaan" target="_blank" rel="noopener noreferrer">Open Telegram</a>
+            <a class="btn btn-ghost" href="contact.html">Contact page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="chrome-footer"></div>
+  <div id="chrome-overlays"></div>
+  <script src="js/config.js"></script>
+  <script src="js/chrome.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

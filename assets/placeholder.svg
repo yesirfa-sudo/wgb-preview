@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c2230"/>
+      <stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity=".06" fill="none">
+    <path d="M0 80 H800 M0 160 H800 M0 240 H800 M0 320 H800 M0 400 H800 M0 480 H800"/>
+    <path d="M80 0 V600 M160 0 V600 M240 0 V600 M320 0 V600 M400 0 V600 M480 0 V600 M560 0 V600 M640 0 V600 M720 0 V600"/>
+  </g>
+  <path d="M400 118 L548 266 L400 414 L252 266 Z" fill="none" stroke="#e8b15a" stroke-width="3"/>
+  <path d="M400 168 L498 266 L400 364 L302 266 Z" fill="none" stroke="#e8b15a" stroke-opacity=".45" stroke-width="2"/>
+  <text x="400" y="470" text-anchor="middle" fill="#e8b15a" font-family="Arial, sans-serif" font-size="28" letter-spacing="8">IMAGE SLOT</text>
+  <text x="400" y="506" text-anchor="middle" fill="#b7c0d0" font-family="Arial, sans-serif" font-size="16">Replace this file, or set product.image in js/config.js</text>
+</svg>

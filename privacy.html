@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · wGB◇</title>
+  <meta name="description" content="Draft privacy notes for the wGB◇ template. Checkout data stays in the browser.">
+  <link rel="canonical" href="https://codm.cheap/privacy.html">
+  <meta name="theme-color" content="#08090e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="privacy">
+  <div id="chrome-header"></div>
+  <main id="main-content">
+    <div class="container page-wrap prose">
+      <header class="page-hero">
+        <p class="eyebrow">Draft</p>
+        <h1>Privacy</h1>
+        <p class="lede">What this static template stores, and what it leaves alone. Rewrite it if you add analytics or a real payment form.</p>
+      </header>
+      <p class="todo-note">TODO: update this page if you add Tebex, analytics, or a server.</p>
+      <h2>On this device</h2>
+      <p>The cart and the last rehearsal order are saved in localStorage in the browser. Clearing site data removes them. The contact form does not transmit the message.</p>
+      <h2>What we ask for</h2>
+      <p>Checkout asks for an in-game name, a Telegram handle, and optional notes. Do not type passwords or card numbers into those fields. Card handling, if you add it, belongs to the payment provider.</p>
+      <h2>Telegram</h2>
+      <p>Links to @Zycaan and the vouch channel leave this site and open Telegram. Their privacy rules apply once you are there.</p>
+      <h2>Email</h2>
+      <p>support@codm.cheap is printed as a placeholder. TODO: confirm the inbox, then describe who reads it.</p>
+      <h2>Fonts</h2>
+      <p>The pages request Barlow from Google Fonts. If that request is blocked, the site falls back to system fonts.</p>
+    </div>
+  </main>
+  <div id="chrome-footer"></div>
+  <div id="chrome-overlays"></div>
+  <script src="js/config.js"></script>
+  <script src="js/chrome.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
