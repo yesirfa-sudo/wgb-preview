@@ -9,11 +9,20 @@
     });
   }
 
+  function currentCurrency() {
+    var list = cfg.currencies || [{ code: cfg.currency || "USD", rate: 1 }];
+    var code = cfg.currency || "USD";
+    try { code = localStorage.getItem("wgb_currency") || code; } catch (err) { /* ignore */ }
+    return list.find(function (item) { return item.code === code; }) || list[0];
+  }
+
   function money(amount) {
+    var cur = currentCurrency();
+    var value = (Number(amount) || 0) * (Number(cur.rate) || 1);
     return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: cfg.currency || "USD"
-    }).format(Number(amount) || 0);
+      currency: cur.code || "USD"
+    }).format(value);
   }
 
   function loadCart() {
@@ -72,7 +81,7 @@
   }
 
   function logo() {
-    return '<svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L29 16 L16 29 L3 16 Z" fill="none" stroke="#e8b15a" stroke-width="2"/></svg>';
+    return '<span class="mark" aria-hidden="true">W</span><span class="logo-text"><strong>' + esc(cfg.brand) + '</strong><small>CODM SERVICES</small></span>';
   }
 
   function headerHtml() {
@@ -87,16 +96,29 @@
         '<div class="announce" id="announce"><span>' + esc(cfg.announcement) + '</span>' +
           '<button type="button" data-action="dismiss-announce" aria-label="Dismiss announcement">×</button></div>' +
         '<header class="site-header"><div class="container header-inner">' +
-          '<a class="logo" href="index.html">' + logo() + "<span>" + esc(cfg.brand) + "</span></a>" +
+          '<a class="logo" href="index.html">' + logo() + "</a>" +
           '<nav class="desktop-nav" aria-label="Primary">' + nav + "</nav>" +
           '<div class="header-tools">' +
+            '<button class="icon-btn search-btn" type="button" data-action="open-search" aria-label="Search services">' + iconSearch() + "</button>" +
+            currencySelect() +
             '<a class="btn btn-ghost tg-link" href="' + esc(cfg.telegram.url) + '"' + ext(cfg.telegram.url) + ">Telegram</a>" +
-            '<button class="icon-btn" type="button" data-action="open-search" aria-label="Search services">' + iconSearch() + "</button>" +
+            '<button class="icon-btn account-btn" type="button" data-action="open-login" aria-label="Account">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"/></svg></button>' +
             '<button class="icon-btn" type="button" data-action="open-cart" aria-label="Open cart">' +
               iconBag() + '<span class="count" id="cart-count" hidden>0</span></button>' +
             '<button class="menu-btn" type="button" data-action="open-menu" aria-label="Open menu">' + iconMenu() + "</button>" +
           "</div></div></header></div>"
     );
+  }
+
+  function currencySelect() {
+    var list = cfg.currencies || [{ code: "USD", label: "US Dollar", rate: 1 }];
+    var current = currentCurrency().code;
+    return '<label class="currency"><span class="visually-hidden">Display currency</span><select id="currency-select" aria-label="Display currency">' +
+      list.map(function (item) {
+        return '<option value="' + esc(item.code) + '"' + (item.code === current ? " selected" : "") + ">" + esc(item.code) + "</option>";
+      }).join("") +
+      "</select></label>";
   }
 
   function footerHtml() {
@@ -153,6 +175,16 @@
       '<div class="modal" id="quick-modal" role="dialog" aria-modal="true" aria-labelledby="quick-title">' +
         '<header><h2 id="quick-title">Options</h2><button class="icon-btn" type="button" id="quick-close" data-action="close-layer" aria-label="Close options">×</button></header>' +
         '<div class="body" id="quick-body"></div></div>' +
+      '<div class="modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">' +
+        '<header><h2 id="login-title">Desk sign-in</h2><button class="icon-btn" type="button" id="login-close" data-action="close-layer" aria-label="Close sign-in">×</button></header>' +
+        '<form class="body" id="login-form"><p class="muted">This template does not email a code or create an account. Orders stay in this browser until a payment provider is connected.</p>' +
+        '<label class="field">Email<input type="email" name="email" placeholder="name@domain.com" autocomplete="email"></label>' +
+        '<button class="btn btn-primary" type="submit">Continue</button></form></div>' +
+      '<div class="modal" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-title">' +
+        '<header><p class="eyebrow">Payment</p><h2 id="pay-title">No charge yet</h2><button class="icon-btn" type="button" id="pay-close" data-action="close-layer" aria-label="Close payment note">×</button></header>' +
+        '<div class="body"><p class="muted">Card, wallet, and balance buttons are placeholders. Checkout calls payments.start in js/config.js and does not take money until you connect Tebex.</p>' +
+        '<div class="pay-grid"><button type="button" data-action="pay-stub">Card</button><button type="button" data-action="pay-stub">Wallet</button><button type="button" data-action="pay-stub">Balance</button></div>' +
+        '<div class="buy-row"><button class="btn btn-ghost" type="button" data-action="close-layer">Got it</button><a class="btn btn-primary" href="checkout.html">Review cart</a></div></div></div>' +
       '<div class="toasts" id="toasts" aria-live="polite"></div>'
     );
   }
@@ -245,6 +277,8 @@
     if (name === "menu") return document.getElementById("mobile-nav");
     if (name === "search") return document.getElementById("search-modal");
     if (name === "quick") return document.getElementById("quick-modal");
+    if (name === "login") return document.getElementById("login-modal");
+    if (name === "pay") return document.getElementById("pay-modal");
     return null;
   }
 
@@ -252,11 +286,11 @@
     active = name;
     document.getElementById("backdrop").classList.add("is-open");
     document.body.classList.add("is-locked");
-    ["cart", "menu", "search", "quick"].forEach(function (key) {
+    ["cart", "menu", "search", "quick", "login", "pay"].forEach(function (key) {
       var el = layerEl(key);
       if (el) el.classList.toggle("is-open", key === name);
     });
-    var focusId = { search: "search-input", cart: "cart-close", menu: "menu-close", quick: "quick-close" }[name];
+    var focusId = { search: "search-input", cart: "cart-close", menu: "menu-close", quick: "quick-close", login: "login-close", pay: "pay-close" }[name];
     var focus = document.getElementById(focusId);
     if (focus) setTimeout(function () { focus.focus(); }, 30);
     if (name === "search" && window.WGB_PAGE && window.WGB_PAGE.fillSearch) {
@@ -269,7 +303,7 @@
     var backdrop = document.getElementById("backdrop");
     if (backdrop) backdrop.classList.remove("is-open");
     document.body.classList.remove("is-locked");
-    ["cart", "menu", "search", "quick"].forEach(function (key) {
+    ["cart", "menu", "search", "quick", "login", "pay"].forEach(function (key) {
       var el = layerEl(key);
       if (el) el.classList.remove("is-open");
     });
@@ -289,6 +323,9 @@
     else if (action === "open-cart") openLayer("cart");
     else if (action === "open-menu") openLayer("menu");
     else if (action === "open-search") openLayer("search");
+    else if (action === "open-login") openLayer("login");
+    else if (action === "open-pay") openLayer("pay");
+    else if (action === "pay-stub") toast("No charge. Connect payments.start in js/config.js.");
     else if (action === "dismiss-announce") {
       var bar = document.getElementById("announce");
       if (bar) bar.remove();
@@ -334,6 +371,23 @@
   } catch (err) { /* ignore */ }
   renderCart();
   updateCount();
+  var currency = document.getElementById("currency-select");
+  if (currency) {
+    currency.addEventListener("change", function () {
+      try { localStorage.setItem("wgb_currency", currency.value); } catch (err) { /* ignore */ }
+      renderCart();
+      if (window.WGB_PAGE && window.WGB_PAGE.refresh) window.WGB_PAGE.refresh();
+      toast("Prices shown in " + currency.value + ". Rates in config are placeholders.");
+    });
+  }
+  var loginForm = document.getElementById("login-form");
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      toast("This template does not send a login code.");
+      closeLayer();
+    });
+  }
 
   window.WGB = {
     config: cfg,

@@ -2,7 +2,7 @@
   var W = window.WGB;
   var cfg = W.config;
   var page = document.body.getAttribute("data-page");
-  var state = { cat: "all", q: "", sort: "featured", stock: "all" };
+  var state = { cat: "all", q: "", sort: "featured", stock: "all", letter: "ALL" };
 
   function categoryLabel(id) {
     var found = cfg.categories.find(function (item) { return item.id === id; });
@@ -77,6 +77,9 @@
     if (state.stock === "available") {
       list = list.filter(function (product) { return product.stockStatus === "available"; });
     }
+    if (state.letter !== "ALL") {
+      list = list.filter(function (product) { return product.name.toUpperCase().charAt(0) === state.letter; });
+    }
     if (query) {
       list = list.filter(function (product) {
         var blob = [product.name, product.blurb, product.badge, categoryLabel(product.category)]
@@ -126,6 +129,29 @@
     Array.prototype.forEach.call(document.querySelectorAll("#category-tabs [data-cat]"), function (tab) {
       tab.setAttribute("aria-selected", tab.getAttribute("data-cat") === state.cat ? "true" : "false");
     });
+  }
+
+  function renderAlpha() {
+    var mount = document.getElementById("alpha-filter");
+    if (!mount) return;
+    var letters = ["ALL"].concat("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));
+    mount.innerHTML = letters.map(function (letter) {
+      return '<button type="button" data-letter="' + letter + '" aria-selected="' +
+        (state.letter === letter ? "true" : "false") + '">' + letter + "</button>";
+    }).join("");
+  }
+
+  function renderRail() {
+    var mount = document.getElementById("category-rail");
+    if (!mount) return;
+    mount.innerHTML = cfg.categories.map(function (cat) {
+      var sample = cfg.products.find(function (product) { return product.category === cat.id; });
+      var count = cfg.products.filter(function (product) { return product.category === cat.id; }).length;
+      var src = sample ? imageOf(sample) : "assets/placeholder.svg";
+      return '<button type="button" class="rail-card" data-cat-jump="' + W.esc(cat.id) + '">' +
+        '<img src="' + W.esc(src) + '" alt="">' +
+        "<span><strong>" + W.esc(cat.label) + "</strong><small>" + count + " in this group</small></span></button>";
+    }).join("");
   }
 
   function renderTabs() {
@@ -212,6 +238,25 @@
     if (search) search.addEventListener("input", function () { state.q = search.value; renderGrid(); });
     if (sort) sort.addEventListener("change", function () { state.sort = sort.value; renderGrid(); });
     if (stock) stock.addEventListener("change", function () { state.stock = stock.value; renderGrid(); });
+    renderAlpha();
+    renderRail();
+    document.addEventListener("click", function (event) {
+      var letter = event.target.closest("#alpha-filter [data-letter]");
+      if (letter) {
+        state.letter = letter.getAttribute("data-letter");
+        renderGrid();
+        renderAlpha();
+      }
+      var jump = event.target.closest("[data-cat-jump]");
+      if (jump) {
+        state.cat = jump.getAttribute("data-cat-jump");
+        state.letter = "ALL";
+        renderGrid();
+        renderAlpha();
+        var catalog = document.getElementById("catalog");
+        if (catalog) catalog.scrollIntoView({ behavior: "smooth" });
+      }
+    });
     document.addEventListener("click", function (event) {
       var tab = event.target.closest("#category-tabs [data-cat]");
       if (!tab) return;
@@ -268,8 +313,9 @@
         '<label class="field" for="qty">Quantity<input id="qty" type="number" min="1" max="5" value="1"></label>' +
         '<div class="buy-row"><button class="btn btn-primary" type="button" data-action="add" data-product="' +
         W.esc(product.id) + '" data-qty-input="qty">Add to cart</button>' +
-        '<button class="btn btn-ghost" type="button" data-action="buy" data-product="' + W.esc(product.id) +
-        '" data-qty-input="qty">Buy now</button></div></div></div>' +
+        '<button class="btn btn-light" type="button" data-action="buy" data-product="' + W.esc(product.id) +
+        '" data-qty-input="qty">Buy now</button>' +
+        '<button class="btn btn-ghost" type="button" data-action="open-pay">Payment methods</button></div></div></div>' +
         '<div class="split" style="margin-top:22px"><section class="prose"><h2>About this service</h2>' +
         product.paragraphs.map(function (para) { return "<p>" + W.esc(para) + "</p>"; }).join("") +
         "</section><section class=\"panel\"><h2>Included</h2><ul>" +
@@ -456,6 +502,11 @@
   window.WGB_PAGE = window.WGB_PAGE || {};
   window.WGB_PAGE.fillSearch = fillSearch;
   window.WGB_PAGE.openQuick = openQuick;
+  window.WGB_PAGE.refresh = function () {
+    renderGrid();
+    if (page === "product") renderProduct();
+    if (page === "checkout" && document.getElementById("checkout-form")) renderCheckout(readContact());
+  };
 
   if (page === "home") {
     setupHero();
@@ -485,6 +536,18 @@
     renderReviews("vouch-root");
     var vouchLink = document.getElementById("vouch-link");
     if (vouchLink && cfg.vouchChannel) vouchLink.href = cfg.vouchChannel.url;
+  }
+  if (page === "status") {
+    var statusMount = document.getElementById("status-root");
+    if (statusMount) {
+      statusMount.innerHTML = cfg.products.map(function (product) {
+        return '<article class="status-row panel"><a class="line-thumb" href="product.html?id=' +
+          encodeURIComponent(product.id) + '"><img src="' + W.esc(imageOf(product)) + '" alt="' +
+          W.esc(product.imageAlt || product.name) + '"></a><div><strong>' + W.esc(product.name) +
+          '</strong><br><span class="muted">' + W.esc(categoryLabel(product.category)) + "</span></div><span>" +
+          W.esc(product.stockLabel || "") + "</span></article>";
+      }).join("");
+    }
   }
   if (page === "contact") {
     var form = document.getElementById("contact-form");

@@ -51,6 +51,11 @@ window.WGB_CONFIG = {
   domain: "codm.cheap",
   url: "https://codm.cheap",
   currency: "USD",
+  currencies: [
+    { code: "USD", label: "US Dollar", rate: 1 },
+    { code: "EUR", label: "Euro", rate: 0.92 },
+    { code: "GBP", label: "British Pound", rate: 0.79 }
+  ],
   email: "support@codm.cheap",
   emailTodo: "TODO: confirm support@codm.cheap is a real inbox before you publish.",
   telegram: {
@@ -66,8 +71,8 @@ window.WGB_CONFIG = {
     "Template storefront for codm.cheap. Payments stay off until you connect a provider. Telegram @Zycaan.",
   hero: {
     eyebrow: "codm.cheap",
-    words: ["Rank help", "Camo work", "Loadouts", "Battle pass"],
-    line: "For Call of Duty Mobile",
+    words: ["CODM services", "Rank help", "Camo work", "Loadouts"],
+    line: "For your squad",
     subtitle:
       "A small desk for Call of Duty Mobile services. Seven collection listings are ready to rename. Reach @Zycaan on Telegram, and rewrite names, prices, and descriptions in js/config.js before a real order.",
     chips: ["CODM desk", "Telegram handoff", "Proof channel", "One-file config"]
@@ -96,9 +101,9 @@ window.WGB_CONFIG = {
   nav: [
     { href: "index.html#catalog", label: "Services", page: "home" },
     { href: "vouches.html", label: "Vouches", page: "vouches" },
+    { href: "status.html", label: "Status", page: "status" },
     { href: "guide.html", label: "Guide", page: "guide" },
-    { href: "faq.html", label: "FAQ", page: "faq" },
-    { href: "contact.html", label: "Contact", page: "contact" }
+    { href: "contact.html", label: "Support", page: "contact" }
   ],
   footer: [
     {

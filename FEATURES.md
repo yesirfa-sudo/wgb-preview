@@ -1,96 +1,81 @@
 # Feature checklist
 
-Reference requested: `https://nfaaccount.com`.
+Reference: [https://nfaccount.com/](https://nfaccount.com/) (the earlier `nfaaccount.com` spelling does not resolve). Loaded in headless Chromium with a normal desktop user agent on 29 Nov 2026. Curl can see a Cloudflare 503; the browser load succeeded.
 
-**Fetch status:** `nfaaccount.com` and `www.nfaaccount.com` do not resolve (DNS SERVFAIL, lame delegation, Google public DNS reports the name servers refused the query). A normal HTTP client also received Cloudflare `503` from the nearby host `nfaccount.com`. A rendered fetch of that nearby shop showed a dark storefront pattern only: tall centered hero, cycling words, primary and secondary actions, highlight chips, featured cards with badges and an options modal, a moving strip, steps, reviews, and support links. Their catalog, name, logo, images, and sentences were not copied. Timings below are chosen for this template, not measured from a stylesheet we could not reliably download.
+Nothing below copies their name, sentences, logo, photos, or catalog. wGB◇ keeps seven CODM services and its own copy. Timings below are the ones measured on their shop and then used here.
 
-Legend: `[x]` in this alpha, `[ ]` still open for a follow-up.
+## Pages and routes found
 
-## Pages
-
-- [x] Home
-- [x] Product detail for the single placeholder
-- [x] Checkout (front-end rehearsal)
-- [x] FAQ
-- [x] Vouches / proof, with a TODO channel link
-- [x] Contact / support
+- [x] Home with hero, category strip, catalog, reasons, feedback
+- [x] Product detail with tier list, quantity, add to cart, buy now
+- [x] Cart drawer (their cart is a page; this template keeps a slide-over cart plus checkout)
+- [x] Checkout rehearsal
+- [x] Feedback / vouches
+- [x] Status list (sample stock, not their live stock host)
+- [x] Support / contact
 - [x] Ordering guide
-- [x] Terms (draft)
-- [x] Privacy (draft)
-- [x] Refunds (draft)
-- [ ] Live stock service on a separate host (inferred from the nearby shop; this alpha uses a static stock label)
-- [ ] Accounts, order history, and a server (out of scope for the static brief; last rehearsal order is stored locally)
+- [x] FAQ
+- [x] Terms, privacy, refunds
+- [ ] Their separate stock host, loader download, and account balance (out of scope; no backend)
+- [ ] Real email login codes (the sign-in modal is a front-end shell and does not send mail)
 
-## Header, nav, footer
+## Header and navigation
 
-- [x] Sticky header that gains a border on scroll
-- [x] Desktop navigation
-- [x] Mobile menu
-- [x] Search button (`/` focuses search when not typing)
+- [x] Sticky dark header
+- [x] Wordmark plus short line (“CODM SERVICES”)
+- [x] Desktop links: Services, Vouches, Status, Guide, Support
+- [x] Search button
+- [x] Currency select (USD, EUR, GBP display rates from config)
+- [x] Telegram button where they use Discord
+- [x] Account button opening a sign-in modal
 - [x] Cart button with count
-- [x] Telegram link
-- [x] Dismissible announcement bar
+- [x] Mobile menu button, cart stays visible
 - [x] Skip link
-- [x] Footer columns, email TODO, copyright
+- [x] Footer columns and policy links
 
 ## Home
 
-- [x] Tall centered hero, grid backdrop, glow
-- [x] Cycling headline (2.4s hold, 220ms fade)
-- [x] Subtitle, two calls to action, chips
-- [x] Marquee (32s linear)
-- [x] Stat strip
-- [x] Category tabs with counts, including empty tabs
-- [x] Search, sort, availability filter
-- [x] Seven product cards: **CODM Service 1** through **CODM Service 7**, each pointed at its own file (`assets/collection/codm-1.jpg` … `codm-7.jpg`) with `object-fit: cover` on the card, product page, options modal, and cart
-- [ ] The seven attached JPEGs were not on disk at `/agent/uploads` when this was built, so those `codm-*.jpg` files are not in the repo yet. Cards fall back to `assets/placeholder.svg` until the files are copied in.
-- [x] Empty state when a filter hides that card
-- [x] Options modal (quick look) with add-to-cart
-- [x] Hover lift on cards (180ms) and a “View service” label
-- [x] Four-step section
-- [x] Sample vouches, labeled sample
-- [x] FAQ accordion preview
+- [x] Near-black page (`#060709`) with soft gray glows
+- [x] Space Grotesk headlines, Inter body
+- [x] Huge centered title, muted second line
+- [x] Word crossfade, 2.4s hold, 220ms fade
+- [x] Two actions: gray gradient primary, outlined secondary, 4px corners, 0.18s hover lift
+- [x] Four-up icon row with dividers
+- [x] Horizontal category cards using the collection photos (`object-fit: cover`)
+- [x] Category tabs with counts
+- [x] A–Z filter, search, sort, stock filter
+- [x] Seven product cards, one photo each
+- [x] Empty state when a letter or category hides them
+- [x] Options modal
+- [x] Numbered reason row
+- [x] Feedback row, samples labeled as samples
+- [x] FAQ accordion
 - [x] Closing band
-- [x] Editor note pointing at `js/config.js`
 
-## Product
+## Product, cart, checkout
 
 - [x] Breadcrumb
-- [x] Image slot (`assets/placeholder.svg` or `product.image`)
-- [x] Tier picker that updates the price
+- [x] Portrait photo, `object-fit: cover`, same file as the card
+- [x] Tier buttons and price
 - [x] Quantity, add to cart, buy now
-- [x] Description, included list, delivery notes
-
-## Cart and checkout
-
-- [x] Slide-over cart (280ms)
-- [x] Quantity and remove
-- [x] Toast (about 3.2s)
-- [x] Checkout form with inline errors
-- [x] Empty cart state
-- [x] `payments.start` hook, default does not charge
-- [x] Rehearsal order id and receipt
-- [ ] Real Tebex (or other) charge — left as a hook on purpose
+- [x] Payment-methods modal (no charge)
+- [x] Cart thumbnails
+- [x] Checkout validation and `payments.start` hook
+- [x] Toast, about 3.2s
+- [x] Modal fade 0.15s, drawer 0.22s
 
 ## Motion
 
-- [x] Page load fade (450ms)
-- [x] Modal fade / scale (200ms)
-- [x] Drawer and mobile menu slide
-- [x] Accordion open (280ms grid rows)
-- [x] Tab selection state
-- [x] Scroll reveal for sections that start below the fold (hidden only after JS marks them; in-view sections stay visible)
-- [x] `prefers-reduced-motion` disables the motion
-- [ ] Frame-accurate match to nfaaccount.com once that host resolves
+- [x] Page fade 0.45s
+- [x] Button and card hover 0.18s
+- [x] Card image scale on hover
+- [x] “View service” label fades in 0.18s
+- [x] Accordion 0.28s
+- [x] Scroll reveal only for sections that start below the fold
+- [x] Reduced motion turns the motion off
 
-## Not copied, on purpose
+## Still different on purpose
 
-- [x] Their product catalog is absent. The shop lists seven wGB◇ services instead.
-- [x] Their name, logo, and sentences are absent.
-- [x] Artwork is an original SVG slot.
-
-## Still to tighten after this alpha
-
-- [ ] Screenshots of the product page, an open modal, and mobile widths in the final set (home shot is in the alpha artifacts)
-- [ ] Deeper keyboard focus trap inside dialogs
-- [ ] Any page that exists only on nfaaccount.com and was never visible because the domain does not resolve
+- [x] Seven wGB◇ services, not their catalog
+- [x] Original copy, mark, and collection photos
+- [x] No live stock API and no real payment capture

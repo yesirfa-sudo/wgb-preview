@@ -29,8 +29,8 @@
         </h1>
         <p class="lede" id="hero-sub">A small desk for Call of Duty Mobile services. Browse the template listing, rehearse the cart, and reach @Zycaan on Telegram.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#catalog">Browse services</a>
-          <a class="btn btn-ghost" href="https://t.me/Zycaan" target="_blank" rel="noopener noreferrer">Message @Zycaan</a>
+          <a class="btn btn-primary" href="#catalog">Browse services →</a>
+          <a class="btn btn-ghost" href="https://t.me/Zycaan" target="_blank" rel="noopener noreferrer">Telegram</a>
         </div>
         <div class="chips" id="hero-chips">
           <span class="chip">CODM desk</span>
@@ -40,31 +40,21 @@
         </div>
       </div>
     </section>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>CODM services</span><span>Telegram @Zycaan</span><span>Rank help</span><span>Camo routes</span><span>Loadout notes</span><span>Battle pass</span><span>Proof channel</span><span>Edit config.js</span>
-        <span>CODM services</span><span>Telegram @Zycaan</span><span>Rank help</span><span>Camo routes</span><span>Loadout notes</span><span>Battle pass</span><span>Proof channel</span><span>Edit config.js</span>
-      </div>
-    </div>
     <div class="container">
-      <div class="stat-row" id="stats">
-        <div><strong>CODM</strong><span>Primary game</span></div>
-        <div><strong>24/7</strong><span>Telegram desk</span></div>
-        <div><strong>Manual</strong><span>Delivery style</span></div>
-        <div><strong>7</strong><span>Collection services</span></div>
-      </div>
+      <div class="rail" id="category-rail" aria-label="Service groups"></div>
     </div>
     <section class="section reveal" id="catalog">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Catalog</p>
-            <h2>Seven CODM services</h2>
+            <p class="eyebrow">All services</p>
+            <h2>The CODM collection</h2>
           </div>
           <p id="catalog-count" class="muted"></p>
         </div>
         <div class="catalog-bar">
           <div class="tabs" id="category-tabs" role="tablist" aria-label="Service categories"></div>
+          <div class="alpha" id="alpha-filter" role="tablist" aria-label="Filter by letter"></div>
           <div class="catalog-tools">
             <label class="field">Search
               <input id="catalog-search" type="search" placeholder="Try rank, camo, placeholder">
