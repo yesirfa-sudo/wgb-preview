@@ -172,7 +172,7 @@ window.WGB_CONFIG = {
     },
     {
       q: "Where do I see proof?",
-      a: "The home page and the Vouches page show 169 paired payment and account screenshots from past Call of Duty Mobile sales. You can also reach the shop on Telegram at t.me/WHBCodm."
+      a: "The home page and the Vouches page show 54 paired payment and account screenshots from past Call of Duty Mobile sales. You can also reach the shop on Telegram at t.me/WHBCodm."
     },
     {
       q: "Can I get a refund?",
