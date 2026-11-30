@@ -341,3 +341,52 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal.wait { opacity: 1; transform: none; }
 }
+
+
+/* Vouch marquee band + archive grid */
+.vouch-band { padding-top: 28px; padding-bottom: 12px; overflow: hidden; }
+.vouch-band .section-head { margin-bottom: 18px; align-items: center; }
+.vouch-band .lede { margin-top: 10px; max-width: 40rem; }
+.vouch-band-actions { margin-top: 0; justify-content: flex-end; }
+#vouch-marquee { width: 100%; }
+.vouch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.vouch-grid-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(16, 18, 22, 0.92);
+}
+.vouch-grid-card a { display: block; background: #0c0e12; }
+.vouch-grid-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 466;
+  object-fit: cover;
+  object-position: center;
+}
+.vouch-grid-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.vouch-grid-caption { font-weight: 650; }
+.vouch-grid-meta { color: var(--muted); white-space: nowrap; }
+@media (max-width: 719px) {
+  .vouch-band-actions { width: 100%; justify-content: stretch; }
+  .vouch-band-actions .btn { flex: 1; }
+  .vouch-grid-card figcaption { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 720px) {
+  .vouch-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .vouch-grid { grid-template-columns: repeat(3, 1fr); }
+}

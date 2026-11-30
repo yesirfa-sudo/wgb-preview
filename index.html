@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/vouch-marquee.css">
 </head>
 <body data-page="home">
   <div id="chrome-header"></div>
@@ -46,6 +47,22 @@
     <div class="container">
       <div class="rail" id="category-rail" aria-label="Service groups"></div>
     </div>
+    <section class="section vouch-band" id="vouches">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Vouches</p>
+            <h2>169+ verified CODM sales</h2>
+            <p class="lede">Paired payment and account proofs from past Call of Duty Mobile sales, each marked with the WHB watermark.</p>
+          </div>
+          <div class="hero-actions vouch-band-actions">
+            <a class="btn btn-primary" href="https://t.me/WHBCodm" target="_blank" rel="noopener noreferrer">Open t.me/WHBCodm</a>
+            <a class="btn btn-ghost" href="vouches.html">All vouches</a>
+          </div>
+        </div>
+      </div>
+      <div id="vouch-marquee"></div>
+    </section>
     <section class="section reveal" id="catalog">
       <div class="container">
         <div class="section-head">
@@ -99,18 +116,6 @@
         </div>
       </div>
     </section>
-    <section class="section reveal" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Vouches</p>
-            <h2>Proof lives on Telegram</h2>
-          </div>
-          <a class="btn btn-ghost btn-small" href="vouches.html">Open the vouch page</a>
-        </div>
-        <div class="review-grid" id="review-row"></div>
-      </div>
-    </section>
     <section class="section reveal" id="faq">
       <div class="container">
         <div class="section-head">
@@ -142,5 +147,8 @@
   <script src="js/config.js"></script>
   <script src="js/chrome.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/vouches-data.js"></script>
+  <script src="js/vouch-marquee.js"></script>
+  <script src="js/vouch-init.js"></script>
 </body>
 </html>

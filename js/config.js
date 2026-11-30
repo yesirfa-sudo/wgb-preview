@@ -172,7 +172,7 @@ window.WGB_CONFIG = {
     },
     {
       q: "Where do I see proof?",
-      a: "Buyers post payment and delivery proof in a Telegram vouch channel. The link on this site is a TODO until you paste the real channel into js/config.js."
+      a: "The home page and the Vouches page show 169 paired payment and account screenshots from past Call of Duty Mobile sales. You can also reach the shop on Telegram at t.me/WHBCodm."
     },
     {
       q: "Can I get a refund?",

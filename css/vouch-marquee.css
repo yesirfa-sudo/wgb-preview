@@ -1,0 +1,383 @@
+/* VouchMarquee — sliding vouch strip for WHB / codm.cheap
+   Namespace: .vouch-marquee*  Accent: #19C3FF
+   Pair with vouch-marquee.js. All custom properties can be overridden on the mount. */
+
+.vouch-marquee {
+  --vm-accent: #19C3FF;
+  --vm-accent-dim: rgba(25, 195, 255, 0.16);
+  --vm-accent-glow: rgba(25, 195, 255, 0.28);
+  --vm-surface: #0c1016;
+  --vm-card: #10161e;
+  --vm-strip: #0a0e14;
+  --vm-text: #f3f6fa;
+  --vm-muted: #8b96a8;
+  --vm-line: rgba(255, 255, 255, 0.08);
+  --vm-card-width: 640px;
+  --vm-gap: 20px;
+  --vm-radius: 14px;
+  --vm-font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  position: relative;
+  width: 100%;
+  font-family: var(--vm-font);
+  color: var(--vm-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.vouch-marquee,
+.vouch-marquee * {
+  box-sizing: border-box;
+}
+
+.vouch-marquee__viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vm-gap);
+  overflow: hidden;
+  padding: 8px 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent 100%
+  );
+}
+
+.vouch-marquee__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.vouch-marquee__row {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.vouch-marquee__track {
+  display: flex;
+  flex-direction: row;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.vouch-marquee__set {
+  display: flex;
+  flex-direction: row;
+  gap: var(--vm-gap);
+  padding-right: var(--vm-gap);
+  flex: 0 0 auto;
+}
+
+.vouch-marquee__card {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  width: var(--vm-card-width);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--vm-accent-dim);
+  border-radius: var(--vm-radius);
+  background: var(--vm-card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.vouch-marquee__card:hover,
+.vouch-marquee__card:focus-visible {
+  border-color: var(--vm-accent);
+  box-shadow:
+    0 0 0 1px var(--vm-accent-glow),
+    0 0 24px var(--vm-accent-glow),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.vouch-marquee__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(25, 195, 255, 0.06), transparent 55%),
+    #07090d;
+  overflow: hidden;
+}
+
+.vouch-marquee__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.vouch-marquee__meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "caption price"
+    "date    price";
+  gap: 2px 16px;
+  align-items: center;
+  padding: 12px 16px 14px;
+  background: var(--vm-strip);
+  border-top: 1px solid var(--vm-line);
+}
+
+.vouch-marquee__caption {
+  grid-area: caption;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vouch-marquee__price {
+  grid-area: price;
+  justify-self: end;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--vm-accent);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.vouch-marquee__date {
+  grid-area: date;
+  font-size: 12px;
+  color: var(--vm-muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.vouch-marquee__empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--vm-muted);
+  font-size: 14px;
+}
+
+/* Lightbox */
+.vouch-marquee-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: rgba(5, 7, 10, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--vm-font, Inter, "Segoe UI", system-ui, sans-serif);
+  color: #f3f6fa;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.vouch-marquee-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vouch-marquee-lightbox__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: min(960px, 100%);
+  max-height: 100%;
+  background: #10161e;
+  border: 1px solid rgba(25, 195, 255, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px rgba(25, 195, 255, 0.12);
+  overflow: hidden;
+}
+
+.vouch-marquee-lightbox__img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #07090d;
+  max-height: min(78vh, 720px);
+}
+
+.vouch-marquee-lightbox__img-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: min(78vh, 720px);
+  object-fit: contain;
+}
+
+.vouch-marquee-lightbox__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 16px 20px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vouch-marquee-lightbox__caption {
+  flex: 1 1 auto;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.vouch-marquee-lightbox__price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #19C3FF;
+}
+
+.vouch-marquee-lightbox__date {
+  width: 100%;
+  font-size: 13px;
+  color: #8b96a8;
+}
+
+.vouch-marquee-lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(7, 9, 13, 0.72);
+  color: #f3f6fa;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vouch-marquee-lightbox__close:hover,
+.vouch-marquee-lightbox__close:focus-visible {
+  border-color: #19C3FF;
+  color: #19C3FF;
+  outline: none;
+}
+
+.vouch-marquee-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(7, 9, 13, 0.72);
+  color: #f3f6fa;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vouch-marquee-lightbox__nav:hover,
+.vouch-marquee-lightbox__nav:focus-visible {
+  border-color: #19C3FF;
+  color: #19C3FF;
+  outline: none;
+}
+
+.vouch-marquee-lightbox__nav--prev { left: 10px; }
+.vouch-marquee-lightbox__nav--next { right: 10px; }
+
+.vouch-marquee-lightbox[hidden],
+.vouch-marquee-lightbox__nav[hidden] {
+  display: none !important;
+}
+
+body.vouch-marquee-lock {
+  overflow: hidden;
+}
+
+@media (max-width: 720px) {
+  .vouch-marquee {
+    --vm-card-width: min(640px, calc(100vw - 40px));
+  }
+
+  .vouch-marquee__viewport {
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 16px,
+      #000 calc(100% - 16px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 16px,
+      #000 calc(100% - 16px),
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vouch-marquee__card,
+  .vouch-marquee-lightbox {
+    transition: none;
+  }
+
+  .vouch-marquee.is-reduced .vouch-marquee__viewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+    cursor: default;
+  }
+
+  .vouch-marquee.is-reduced .vouch-marquee__row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(25, 195, 255, 0.45) transparent;
+  }
+
+  .vouch-marquee.is-reduced .vouch-marquee__track {
+    will-change: auto;
+    transform: none !important;
+  }
+
+  .vouch-marquee.is-reduced .vouch-marquee__card {
+    scroll-snap-align: start;
+  }
+
+  .vouch-marquee.is-reduced .vouch-marquee__card:hover,
+  .vouch-marquee.is-reduced .vouch-marquee__card:focus-visible {
+    transform: none;
+  }
+}

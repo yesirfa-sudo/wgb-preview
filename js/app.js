@@ -512,7 +512,6 @@
   if (page === "home") {
     setupHero();
     bindCatalog();
-    renderReviews("review-row");
     renderFaqs("faq-preview", cfg.faqs.slice(0, 4), "home-faq");
     injectLd({
       "@context": "https://schema.org",
@@ -534,9 +533,7 @@
   }
   if (page === "faq") renderFaqs("faq-root", cfg.faqs, "faq");
   if (page === "vouches") {
-    renderReviews("vouch-root");
-    var vouchLink = document.getElementById("vouch-link");
-    if (vouchLink && cfg.vouchChannel) vouchLink.href = cfg.vouchChannel.url;
+    /* Real paired vouches are rendered by js/vouch-init.js from window.WHB_VOUCHES. */
   }
   if (page === "status") {
     var statusMount = document.getElementById("status-root");
