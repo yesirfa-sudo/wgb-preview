@@ -4,7 +4,7 @@ Openable static build. Double-click `index.html`. Zip and the home screenshot ar
 
 ## Done
 
-- Shared config in `js/config.js` (brand wGB◇, codm.cheap, Telegram @Zycaan, email TODO, vouch channel TODO, seven CODM services, payment hook).
+- Shared config in `js/config.js` (brand WHB, codm.cheap, Telegram @Zycaan, email TODO, vouch channel TODO, seven CODM services, payment hook).
 - Home: announcement, sticky header, desktop nav, mobile menu, hero word cycle, marquee, stats, category tabs, search, sort, stock filter, one product card, empty state, options modal, steps, sample vouches, FAQ accordion, footer.
 - Product page, cart drawer, toasts, checkout rehearsal with validation and a no-charge payment hook.
 - FAQ, vouches, contact, guide, terms, privacy, refunds.

@@ -2,7 +2,7 @@
 
 Reference: [https://nfaccount.com/](https://nfaccount.com/) (the earlier `nfaaccount.com` spelling does not resolve). Loaded in headless Chromium with a normal desktop user agent on 29 Nov 2026. Curl can see a Cloudflare 503; the browser load succeeded.
 
-Nothing below copies their name, sentences, logo, photos, or catalog. wGB◇ keeps seven CODM services and its own copy. Timings below are the ones measured on their shop and then used here.
+Nothing below copies their name, sentences, logo, photos, or catalog. WHB keeps seven CODM services and its own copy. Timings below are the ones measured on their shop and then used here.
 
 ## Pages and routes found
 
@@ -76,6 +76,6 @@ Nothing below copies their name, sentences, logo, photos, or catalog. wGB◇ kee
 
 ## Still different on purpose
 
-- [x] Seven wGB◇ services, not their catalog
+- [x] Seven WHB services, not their catalog
 - [x] Original copy, mark, and collection photos
 - [x] No live stock API and no real payment capture

@@ -1,4 +1,4 @@
-/* wGB◇ site config
+/* WHB site config
    Edit this file in VS Code. Brand links and the seven CODM services live here.
    Each product has a name, one price (options[0].price), a description (blurb / paragraphs),
    and an image used on the card, the product page, the options modal, and the cart.
@@ -47,7 +47,7 @@ function service(item) {
 
 window.WGB_CONFIG = {
   version: "alpha-1",
-  brand: "wGB◇",
+  brand: "WHB",
   domain: "codm.cheap",
   url: "https://codm.cheap",
   currency: "USD",
@@ -58,7 +58,13 @@ window.WGB_CONFIG = {
   ],
   email: "support@codm.cheap",
   emailTodo: "TODO: confirm support@codm.cheap is a real inbox before you publish.",
+  logo: "assets/brand/whb-logo.png",
+  logoFull: "assets/brand/whb-logo-full.png",
   telegram: {
+    handle: "@WHBCodm",
+    url: "https://t.me/WHBCodm"
+  },
+  support: {
     handle: "@Zycaan",
     url: "https://t.me/Zycaan"
   },
@@ -68,7 +74,7 @@ window.WGB_CONFIG = {
     todo: "TODO: replace vouchChannel.url with the real Telegram channel where buyers post payment and delivery proof."
   },
   announcement:
-    "Template storefront for codm.cheap. Payments stay off until you connect a provider. Telegram @Zycaan.",
+    "WHB storefront for codm.cheap. Payments stay off until you connect a provider. Support: Telegram @Zycaan.",
   hero: {
     eyebrow: "codm.cheap",
     words: ["CODM services", "Rank help", "Camo work", "Loadouts"],
@@ -149,7 +155,7 @@ window.WGB_CONFIG = {
   ],
   faqs: [
     {
-      q: "What does wGB◇ sell?",
+      q: "What does WHB sell?",
       a: "In-game services for Call of Duty Mobile. Seven collection listings are on the shop. Each name, price, and description in js/config.js is a placeholder until you rewrite it."
     },
     {

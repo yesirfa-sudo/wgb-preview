@@ -424,7 +424,7 @@
     if (!ok) return;
     var items = W.loadCart();
     var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    var id = "WGB-";
+    var id = "WHB-";
     for (var i = 0; i < 5; i += 1) id += alphabet[Math.floor(Math.random() * alphabet.length)];
     var order = {
       id: id,
@@ -458,15 +458,16 @@
         var rows = order.lines.map(function (line) {
           return "<li>" + W.esc(line.qty) + " × " + W.esc(line.name) + " — " + W.esc(line.option) + "</li>";
         }).join("");
+        var support = cfg.support || cfg.telegram;
         mount.innerHTML =
-          '<header class="page-hero"><p class="eyebrow">Rehearsal</p><h1>Order ' + W.esc(order.id) + "</h1>" +
-          "<p class=\"lede\">" + W.esc(payNote) + "</p></header>" +
+          '<header class="page-hero"><p class="eyebrow">Order received</p><h1>Thank you for shopping with ' + W.esc(cfg.brand) + "</h1>" +
+          "<p class=\"lede\">Order " + W.esc(order.id) + ". " + W.esc(payNote) + "</p></header>" +
           '<article class="receipt"><ul>' + rows + "</ul><p class=\"spread\"><span>Total</span><strong>" +
           W.money(order.total) + "</strong></p><p class=\"muted\">Contact " + W.esc(order.contact.telegram) +
           " · " + W.esc(order.contact.player) + "</p></article>" +
           '<div class="buy-row"><button class="btn btn-ghost" type="button" id="copy-order">Copy order id</button>' +
-          '<a class="btn btn-primary" href="' + W.esc(cfg.telegram.url) + '" target="_blank" rel="noopener noreferrer">Message ' +
-          W.esc(cfg.telegram.handle) + "</a></div>";
+          '<a class="btn btn-primary" href="' + W.esc(support.url) + '" target="_blank" rel="noopener noreferrer">Message ' +
+          W.esc(support.handle) + "</a></div>";
         document.getElementById("copy-order").addEventListener("click", function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(order.id).then(function () { W.toast("Order id copied"); }, function () {

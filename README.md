@@ -1,6 +1,6 @@
-# wGB◇ storefront
+# WHB storefront
 
-Static shop for **wGB◇** (`codm.cheap`). It lists seven Call of Duty Mobile services, each with one collection photo. Names, prices, and descriptions in `js/config.js` are placeholders. Cart and checkout run in the browser. No payment is captured until you connect a provider.
+Static shop for **WHB** (`codm.cheap`). It lists seven Call of Duty Mobile services, each with one collection photo. Names, prices, and descriptions in `js/config.js` are placeholders. Cart and checkout run in the browser. No payment is captured until you connect a provider.
 
 Open `index.html` by double-click. No build step.
 
@@ -22,7 +22,7 @@ All brand values, links, and products are in [`js/config.js`](js/config.js).
 | What | Where |
 | --- | --- |
 | Name, domain, email | `brand`, `domain`, `email` |
-| Telegram | `telegram.url` is `https://t.me/Zycaan` |
+| Telegram | `telegram.url` is `https://t.me/WHBCodm`. Owner/support contact is `@Zycaan` in `support` |
 | Vouch channel | `vouchChannel.url` — **TODO**, placeholder on purpose |
 | Support email | `support@codm.cheap` — **TODO: confirm the inbox** |
 | Hero lines, FAQs, sample vouches | same file |

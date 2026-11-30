@@ -81,7 +81,8 @@
   }
 
   function logo() {
-    return '<span class="mark" aria-hidden="true">W</span><span class="logo-text"><strong>' + esc(cfg.brand) + '</strong><small>CODM SERVICES</small></span>';
+    var src = cfg.logo || "assets/brand/whb-logo.png";
+    return '<img class="logo-img" src="' + esc(src) + '" alt="' + esc(cfg.brand) + '"><span class="visually-hidden">' + esc(cfg.brand) + "</span>";
   }
 
   function headerHtml() {
@@ -130,7 +131,7 @@
     }).join("");
     return (
       '<footer class="site-footer"><div class="container footer-grid">' +
-        "<div><a class=\"logo\" href=\"index.html\">" + logo() + "<span>" + esc(cfg.brand) + "</span></a>" +
+        "<div><a class=\"logo\" href=\"index.html\">" + logo() + "</a>" +
         "<p class=\"muted\">Call of Duty Mobile services, coordinated on Telegram. Domain " + esc(cfg.domain) + ".</p></div>" +
         cols +
       "</div><div class=\"container fine\">" +
