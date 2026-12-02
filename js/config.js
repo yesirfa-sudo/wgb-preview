@@ -68,6 +68,8 @@ function soldAccount(item) {
     ],
     image: "assets/sold/account-" + n + ".jpg",
     imageAlt: "CODM NFA Account #" + n + " (sold)",
+    proof: item.proof || null,
+    proofAlt: item.proof ? ("Payment proof for CODM NFA Account #" + n) : null,
     options: [
       { id: "sold", name: "Sold", price: item.price, note: "Sold " + item.date + ". Not available." }
     ],
@@ -190,10 +192,10 @@ window.WGB_CONFIG = {
     service({ n: 5, name: "CODM Service 5", category: "care", price: 39, blurb: "Placeholder description for CODM Service 5. Edit the name, price, and this text in js/config.js." }),
     service({ n: 6, name: "CODM Service 6", category: "rank", price: 45, blurb: "Placeholder description for CODM Service 6. Edit the name, price, and this text in js/config.js." }),
     service({ n: 7, name: "CODM Service 7", category: "camo", price: 52, blurb: "Placeholder description for CODM Service 7. Edit the name, price, and this text in js/config.js." }),
-    soldAccount({"n": 1, "price": 25, "date": "11/20/2026", "stats": "Inactive 1 month \u00b7 6 screenshots"}),
+    soldAccount({"n": 1, "proof": "assets/sold/proof-1.jpg", "price": 25, "date": "11/20/2026", "stats": "Inactive 1 month \u00b7 6 screenshots"}),
     soldAccount({"n": 2, "price": 30, "date": "11/21/2026", "stats": "3,283 likes \u00b7 Apple linkable \u00b7 Last active 04/2026 \u00b7 5 screenshots"}),
     soldAccount({"n": 3, "price": 20, "date": "11/21/2026", "stats": "Inactive since 04/26 \u00b7 3 screenshots"}),
-    soldAccount({"n": 4, "price": 34, "date": "11/21/2026", "stats": "Apple linkable \u00b7 6 screenshots"}),
+    soldAccount({"n": 4, "proof": "assets/sold/proof-4.jpg", "price": 34, "date": "11/21/2026", "stats": "Apple linkable \u00b7 6 screenshots"}),
     soldAccount({"n": 5, "price": 20, "date": "11/21/2026", "stats": "6 screenshots"}),
     soldAccount({"n": 6, "price": 20, "date": "11/21/2026", "stats": "3,360 likes \u00b7 Inactive since 05/26 \u00b7 5 screenshots"}),
     soldAccount({"n": 7, "price": 20, "date": "11/21/2026", "stats": "8 mythic weapons \u00b7 Apple linkable \u00b7 Active \u00b7 5 screenshots"}),

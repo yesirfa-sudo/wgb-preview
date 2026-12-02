@@ -306,8 +306,12 @@
       mount.innerHTML =
         '<p class="crumbs"><a href="index.html">Home</a> / <a href="index.html#catalog">' + W.esc(categoryLabel(product.category)) +
         "</a> / " + W.esc(product.name) + "</p>" +
-        '<div class="product-layout"><div class="gallery' + (product.sold ? " is-sold" : "") + '"><img src="' + W.esc(imageOf(product)) + '" alt="' +
-        W.esc(product.imageAlt || product.name) + '" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'"></div><div data-selected-option="' + W.esc(selected) + '">' +
+        '<div class="product-layout"><div class="gallery' + (product.sold ? " is-sold sold-gallery" : "") + '">' +
+        (product.sold
+          ? '<figure><img src="' + W.esc(imageOf(product)) + '" alt="' + W.esc(product.imageAlt || product.name) + '" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'"><figcaption>Account screenshots</figcaption></figure>' +
+            (product.proof ? '<figure><img src="' + W.esc(product.proof) + '" alt="' + W.esc(product.proofAlt || (product.name + " payment proof")) + '"><figcaption>Payment proof</figcaption></figure>' : "")
+          : '<img src="' + W.esc(imageOf(product)) + '" alt="' + W.esc(product.imageAlt || product.name) + '" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'">') +
+        '</div><div data-selected-option="' + W.esc(selected) + '">' +
         '<span class="badge' + (product.sold ? " sold-badge" : "") + '">' + W.esc(product.badge || "Service") + "</span>" +
         "<h1 class=\"page-hero\" style=\"padding:8px 0 0\">" + W.esc(product.name) + "</h1>" +
         '<p class="price" style="font-size:28px;margin:8px 0">' + (product.sold ? "Sold for " : "") + W.money(option.price) + "</p>" +

@@ -409,3 +409,55 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 }
 .sold-panel strong { color: #ff7a8d; letter-spacing: 0.12em; }
 .sold-note { margin: 8px 0 14px; }
+
+/* Text-only sold-account strip */
+.sold-band { padding-bottom: 8px; }
+.sold-strip { overflow: hidden; margin-top: 8px; }
+.sold-strip__viewport { display: grid; gap: 10px; }
+.sold-strip__row {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+.sold-strip__track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: sold-strip-scroll 80s linear infinite;
+}
+.sold-strip__row--b .sold-strip__track { animation-duration: 96s; animation-direction: reverse; }
+.sold-strip:hover .sold-strip__track, .sold-strip:focus-within .sold-strip__track { animation-play-state: paused; }
+.sold-strip.is-static .sold-strip__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+.sold-strip.is-static .sold-strip__row { mask-image: none; overflow: visible; }
+@keyframes sold-strip-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.sold-strip__chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  max-width: min(92vw, 820px);
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(16, 18, 22, 0.92);
+  color: #f4f6fb;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.sold-strip__chip:hover, .sold-strip__chip:focus-visible {
+  border-color: #d6314a;
+  background: rgba(214, 49, 74, 0.16);
+  color: #fff;
+  outline: none;
+}
+.sold-gallery { display: grid; gap: 14px; }
+.sold-gallery figure { margin: 0; }
+.sold-gallery figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.gallery.is-sold img { height: auto; width: 100%; object-fit: contain; }
