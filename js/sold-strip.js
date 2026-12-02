@@ -83,7 +83,12 @@
       "<strong>" + esc(product.name) + "</strong>" +
       (stat ? '<p class="muted">' + esc(stat) + "</p>" : "") +
       '<p class="strip-preview__status">' + esc(status) + "</p>" +
-      '<a class="btn btn-primary btn-small strip-preview__cta" href="' + esc(hrefOf(product)) + '">View listing</a>'
+      '<div class="strip-preview__actions">' +
+      '<a class="btn btn-primary btn-small strip-preview__cta" href="' + esc(hrefOf(product)) + '">View listing</a>' +
+      (product.telegramPost
+        ? '<a class="btn btn-ghost btn-small" href="' + esc(product.telegramPost) + '" target="_blank" rel="noopener noreferrer">Sold proof on Telegram</a>'
+        : "") +
+      "</div>"
     );
   }
 

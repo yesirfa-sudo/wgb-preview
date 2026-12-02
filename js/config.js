@@ -48,6 +48,40 @@ function service(item) {
 
 /* Sold accounts. Each one is a listing that cannot be bought (sold: true).
    No emails or passwords live here. Photo: assets/sold/account-<n>.jpg */
+/* Verified @WHBCodm sold-proof posts. Keys are account numbers. */
+var SOLD_TELEGRAM_POSTS = {
+  1: "https://t.me/WHBCodm/5",
+  2: "https://t.me/WHBCodm/7",
+  3: "https://t.me/WHBCodm/8",
+  4: "https://t.me/WHBCodm/9",
+  5: "https://t.me/WHBCodm/11",
+  6: "https://t.me/WHBCodm/12",
+  7: "https://t.me/WHBCodm/13",
+  8: "https://t.me/WHBCodm/14",
+  9: "https://t.me/WHBCodm/15",
+  10: "https://t.me/WHBCodm/16",
+  11: "https://t.me/WHBCodm/17",
+  12: "https://t.me/WHBCodm/18",
+  13: "https://t.me/WHBCodm/19",
+  14: "https://t.me/WHBCodm/20",
+  15: "https://t.me/WHBCodm/21",
+  16: "https://t.me/WHBCodm/22",
+  17: "https://t.me/WHBCodm/23",
+  18: "https://t.me/WHBCodm/24",
+  19: "https://t.me/WHBCodm/25",
+  20: "https://t.me/WHBCodm/26",
+  21: "https://t.me/WHBCodm/27",
+  22: "https://t.me/WHBCodm/28",
+  23: "https://t.me/WHBCodm/29",
+  24: "https://t.me/WHBCodm/30",
+  25: "https://t.me/WHBCodm/31",
+  26: "https://t.me/WHBCodm/32",
+  27: "https://t.me/WHBCodm/33",
+  28: "https://t.me/WHBCodm/34",
+  29: "https://t.me/WHBCodm/35",
+  30: "https://t.me/WHBCodm/36"
+};
+
 function soldAccount(item) {
   var n = item.n;
   var stats = item.stats || "CODM NFA account";
@@ -70,6 +104,7 @@ function soldAccount(item) {
     imageAlt: "CODM NFA Account #" + n + " (sold)",
     proof: item.proof || null,
     proofAlt: item.proof ? ("Payment proof for CODM NFA Account #" + n) : null,
+    telegramPost: item.telegramPost || SOLD_TELEGRAM_POSTS[n] || null,
     options: [
       { id: "sold", name: "Sold", price: item.price, note: "Sold " + item.date + ". Not available." }
     ],

@@ -479,6 +479,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 .strip-preview strong { font-family: var(--display); font-size: 20px; letter-spacing: -0.03em; }
 .strip-preview__status { font-weight: 700; }
 .strip-preview__cta { justify-self: start; margin-top: 4px; }
+.strip-preview__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .sold-gallery { display: grid; gap: 14px; }
 .sold-gallery figure { margin: 0; }
 .sold-gallery figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }

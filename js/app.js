@@ -321,7 +321,10 @@
             '. This account is no longer available.</span></div>' +
             '<div class="buy-row"><button class="btn btn-primary" type="button" disabled aria-disabled="true">Sold out</button>' +
             '<a class="btn btn-ghost" href="index.html#catalog">Browse more</a>' +
-            '<a class="btn btn-light" href="' + W.esc(cfg.support.url) + '" rel="noopener">Ask on Telegram</a></div></div></div>'
+            (product.telegramPost
+              ? '<a class="btn btn-light" href="' + W.esc(product.telegramPost) + '" target="_blank" rel="noopener noreferrer">Sold proof on Telegram</a>'
+              : '') +
+            '<a class="btn btn-ghost" href="' + W.esc(cfg.support.url) + '" rel="noopener">Ask on Telegram</a></div></div></div>'
           : '<div id="option-list">' + optionButtons() + "</div>" +
         '<label class="field" for="qty">Quantity<input id="qty" type="number" min="1" max="5" value="1"></label>' +
         '<div class="buy-row"><button class="btn btn-primary" type="button" data-action="add" data-product="' +
