@@ -1,5 +1,5 @@
 /* WHB site config
-   Edit this file in VS Code. Brand links and the seven CODM services live here.
+   Edit this file in VS Code. Brand links, sold accounts, and CODM services live here.
    Each product has a name, one price (options[0].price), a description (blurb / paragraphs),
    and an image used on the card, the product page, the options modal, and the cart.
    To add a service, duplicate an object in `products` and change id, name, category, price, and image.
@@ -154,14 +154,14 @@ window.WGB_CONFIG = {
     words: ["CODM services", "Rank help", "Camo work", "Loadouts"],
     line: "For your squad",
     subtitle:
-      "A small desk for Call of Duty Mobile services. Seven collection listings are ready to rename. Reach @Zycaan on Telegram, and rewrite names, prices, and descriptions in js/config.js before a real order.",
-    chips: ["CODM desk", "Telegram handoff", "Proof channel", "One-file config"]
+      "Call of Duty Mobile accounts and services from WHB. Browse sold proofs on the shop, or message @Zycaan on Telegram to buy.",
+    chips: ["CODM desk", "Telegram handoff", "Sold proofs", "codm.cheap"]
   },
   stats: [
     { value: "CODM", label: "Primary game" },
+    { value: "30", label: "Accounts sold" },
     { value: "24/7", label: "Telegram desk" },
-    { value: "Manual", label: "Delivery style" },
-    { value: "7", label: "Collection services" }
+    { value: "Manual", label: "Delivery style" }
   ],
   /* Payment hook. Replace start() with Tebex (or another provider) later.
      The order argument is { id, createdAt, lines, contact, total, currency }.
@@ -180,6 +180,7 @@ window.WGB_CONFIG = {
   },
   nav: [
     { href: "index.html#catalog", label: "Services", page: "home" },
+    { href: "sold.html", label: "Sold", page: "sold" },
     { href: "vouches.html", label: "Vouches", page: "vouches" },
     { href: "status.html", label: "Status", page: "status" },
     { href: "guide.html", label: "Guide", page: "guide" },
@@ -190,6 +191,7 @@ window.WGB_CONFIG = {
       title: "Shop",
       links: [
         { href: "index.html#catalog", label: "Services" },
+        { href: "sold.html", label: "Sold accounts" },
         { href: "guide.html", label: "Ordering guide" },
         { href: "checkout.html", label: "Checkout" }
       ]
@@ -261,7 +263,7 @@ window.WGB_CONFIG = {
   faqs: [
     {
       q: "What does WHB sell?",
-      a: "In-game services for Call of Duty Mobile. Seven collection listings are on the shop. Each name, price, and description in js/config.js is a placeholder until you rewrite it."
+      a: "Call of Duty Mobile accounts and in-game services. Sold account proofs are on the shop and in @WHBCodm. Service names and prices on the in-stock row are placeholders until they are rewritten."
     },
     {
       q: "Are CODM Service 1–7 live offers?",
@@ -277,7 +279,7 @@ window.WGB_CONFIG = {
     },
     {
       q: "Where do I see proof?",
-      a: "The home page and the Vouches page show 54 paired payment and account screenshots from past Call of Duty Mobile sales. You can also reach the shop on Telegram at t.me/WHBCodm."
+      a: "Each sold account on the shop links to its proof post in @WHBCodm. The home page and Vouches page also show 54 paired payment and account screenshots from past sales."
     },
     {
       q: "Can I get a refund?",

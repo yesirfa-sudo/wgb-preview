@@ -1,4 +1,4 @@
-/* Two-row text strip: sold accounts on top, current in-stock products below.
+/* Two-row text strip: recently sold on top, current in-stock below.
    Each chip links to its product page. Hover (or a first tap on touch)
    shows a preview card; a click / second tap opens the listing. */
 (function () {
@@ -43,6 +43,10 @@
     return "product.html?id=" + encodeURIComponent(product.id);
   }
 
+  function telegramIcon() {
+    return '<svg class="tg-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.43 2.62 1.88 10.16c-1.33.52-1.32 1.25-.24 1.56l5.03 1.57 11.65-7.35c.55-.33 1.05-.15.64.21L8.3 14.9l-.33 5.01c.48 0 .69-.22.95-.48l2.28-2.22 4.73 3.49c.87.48 1.5.23 1.71-.81l3.1-14.62c.32-1.27-.49-1.84-1.31-1.65z"/></svg>';
+  }
+
   function chipHtml(product, cfg) {
     var kind = product.sold ? "sold" : "stock";
     return (
@@ -65,11 +69,9 @@
   function previewHtml(product, cfg) {
     var price = priceOf(product);
     var money = price === "" ? "" : "$" + price;
-    var photos = '<img src="' + esc(product.image) + '" alt="">';
-    var photoClass = "strip-preview__photos";
+    var photos = '<img src="' + esc(product.image) + '" alt="" loading="lazy" decoding="async">';
     if (product.sold && product.proof) {
-      photos += '<img src="' + esc(product.proof) + '" alt="">';
-      photoClass += " has-proof";
+      photos += '<img src="' + esc(product.proof) + '" alt="" loading="lazy" decoding="async">';
     }
     var status = product.sold
       ? "Sold" + (product.soldDate ? " " + product.soldDate : "") + (money ? " · " + money : "")
@@ -86,28 +88,32 @@
       '<div class="strip-preview__actions">' +
       '<a class="btn btn-primary btn-small strip-preview__cta" href="' + esc(hrefOf(product)) + '">View listing</a>' +
       (product.telegramPost
-        ? '<a class="btn btn-ghost btn-small" href="' + esc(product.telegramPost) + '" target="_blank" rel="noopener noreferrer">Sold proof on Telegram</a>'
+        ? '<a class="btn btn-ghost btn-small" href="' + esc(product.telegramPost) + '" target="_blank" rel="noopener noreferrer">' +
+          telegramIcon() + " Sold proof on Telegram</a>"
         : "") +
       "</div>"
     );
   }
 
   function placePreview(preview, anchor) {
-    var rect = anchor.getBoundingClientRect();
-    var width = Math.min(360, window.innerWidth - 24);
+    var pad = 12;
+    var width = Math.min(360, Math.max(240, window.innerWidth - pad * 2));
     preview.style.width = width + "px";
-    preview.style.visibility = "hidden";
-    preview.hidden = false;
+    preview.style.left = "0px";
+    preview.style.top = "0px";
+    preview.classList.add("is-open");
     var height = preview.getBoundingClientRect().height;
+    var rect = anchor.getBoundingClientRect();
     var left = rect.left + rect.width / 2 - width / 2;
-    left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+    left = Math.max(pad, Math.min(left, window.innerWidth - width - pad));
     var top = rect.bottom + 10;
-    if (top + height + 12 > window.innerHeight && rect.top - height - 10 > 12) {
-      top = rect.top - height - 10;
+    if (top + height + pad > window.innerHeight) {
+      var above = rect.top - height - 10;
+      if (above >= pad) top = above;
+      else top = Math.max(pad, window.innerHeight - height - pad);
     }
-    preview.style.left = left + "px";
-    preview.style.top = Math.max(12, top) + "px";
-    preview.style.visibility = "visible";
+    preview.style.left = Math.round(left) + "px";
+    preview.style.top = Math.round(top) + "px";
   }
 
   function coarsePointer() {
@@ -128,9 +134,23 @@
 
     mount.classList.add("sold-strip");
     mount.innerHTML =
-      '<div class="sold-strip__viewport" aria-label="Sold accounts and current stock">' +
-        '<div class="sold-strip__row sold-strip__row--a" data-row="sold"></div>' +
-        '<div class="sold-strip__row sold-strip__row--b" data-row="stock"></div>' +
+      '<div class="sold-strip__viewport">' +
+        (sold.length
+          ? '<div class="sold-strip__block" data-row="sold">' +
+              '<p class="sold-strip__label sold-strip__label--sold">' +
+                '<span class="sold-strip__mark" aria-hidden="true">✓</span> Recently sold' +
+              "</p>" +
+              '<div class="sold-strip__row sold-strip__row--a" aria-label="Recently sold accounts"></div>' +
+            "</div>"
+          : "") +
+        (stock.length
+          ? '<div class="sold-strip__block" data-row="stock">' +
+              '<p class="sold-strip__label sold-strip__label--stock">' +
+                '<span class="sold-strip__dot" aria-hidden="true"></span> In stock now' +
+              "</p>" +
+              '<div class="sold-strip__row sold-strip__row--b" aria-label="In stock now"></div>' +
+            "</div>"
+          : "") +
       "</div>";
 
     if (sold.length) {
@@ -146,7 +166,6 @@
 
     var preview = document.createElement("div");
     preview.className = "strip-preview";
-    preview.hidden = true;
     preview.setAttribute("role", "dialog");
     preview.setAttribute("aria-label", "Account preview");
     document.body.appendChild(preview);
@@ -164,14 +183,13 @@
     function hidePreview() {
       cancelHide();
       openId = null;
-      preview.hidden = true;
-      preview.innerHTML = "";
+      preview.classList.remove("is-open");
       mount.classList.remove("is-paused");
     }
 
     function scheduleHide() {
       cancelHide();
-      hideTimer = setTimeout(hidePreview, 160);
+      hideTimer = setTimeout(hidePreview, 180);
     }
 
     function showPreview(anchor) {

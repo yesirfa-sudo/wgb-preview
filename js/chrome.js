@@ -212,7 +212,7 @@
     if (!mount) return;
     var items = loadCart();
     if (!items.length) {
-      mount.innerHTML = '<div class="empty"><p>Your cart is empty.</p><p>Add one of the seven CODM services. Names and prices are edited in js/config.js.</p><a class="btn btn-primary" href="index.html#catalog">Browse services</a></div>';
+      mount.innerHTML = '<div class="empty"><p>Your cart is empty.</p><p>Add a CODM service from the shop, or browse sold accounts for proof of past sales.</p><a class="btn btn-primary" href="index.html#catalog">Browse services</a></div>';
       return;
     }
     var rows = items.map(function (line) {

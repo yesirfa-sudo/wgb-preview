@@ -102,7 +102,7 @@
     return (
       '<article class="card' + (product.sold ? " is-sold" : "") + '">' +
         '<a class="card-media" href="' + href + '">' + (product.sold ? '<span class="sold-ribbon">SOLD</span>' : "") +
-          '<img src="' + W.esc(imageOf(product)) + '" alt="' + W.esc(product.imageAlt || product.name) + '" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'">' +
+          '<img src="' + W.esc(imageOf(product)) + '" alt="' + W.esc(product.imageAlt || product.name) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'">' +
           '<span class="card-view">' + (product.sold ? "View sold account" : "View service") + '</span></a>' +
         '<div class="card-body"><div class="card-top"><span class="badge">' + W.esc(product.badge || "Service") +
           '</span><span class="stock">' + W.esc(product.stockLabel || "") + "</span></div>" +
@@ -280,6 +280,157 @@
     });
   }
 
+
+  function telegramIcon() {
+    return '<svg class="tg-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.43 2.62 1.88 10.16c-1.33.52-1.32 1.25-.24 1.56l5.03 1.57 11.65-7.35c.55-.33 1.05-.15.64.21L8.3 14.9l-.33 5.01c.48 0 .69-.22.95-.48l2.28-2.22 4.73 3.49c.87.48 1.5.23 1.71-.81l3.1-14.62c.32-1.27-.49-1.84-1.31-1.65z"/></svg>';
+  }
+
+  function closeLightbox() {
+    var root = document.getElementById("media-lightbox");
+    if (root) root.classList.remove("is-open");
+    document.body.classList.remove("is-locked");
+  }
+
+  function openLightbox(src, alt) {
+    var root = document.getElementById("media-lightbox");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "media-lightbox";
+      root.className = "media-lightbox";
+      root.innerHTML = '<button type="button" class="media-lightbox__close" aria-label="Close">×</button><img alt="">';
+      document.body.appendChild(root);
+      root.addEventListener("click", function (event) {
+        if (event.target === root || event.target.closest(".media-lightbox__close")) closeLightbox();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeLightbox();
+      });
+    }
+    var img = root.querySelector("img");
+    img.src = src;
+    img.alt = alt || "";
+    root.classList.add("is-open");
+    document.body.classList.add("is-locked");
+  }
+
+  function bindZoom(mount) {
+    if (!mount || mount.dataset.zoomBound) return;
+    mount.dataset.zoomBound = "1";
+    mount.addEventListener("click", function (event) {
+      var zoom = event.target.closest("[data-zoom]");
+      if (!zoom) return;
+      event.preventDefault();
+      openLightbox(zoom.getAttribute("data-zoom"), zoom.getAttribute("data-alt") || "");
+    });
+  }
+
+  function soldSpecList(product, option) {
+    var rows = [["Price", W.money(option.price)]];
+    if (product.soldDate) rows.push(["Sold on", product.soldDate]);
+    (product.blurb || "").split(" · ").forEach(function (part) {
+      if (part) rows.push(["Detail", part]);
+    });
+    return '<dl class="spec-list">' + rows.map(function (row) {
+      return "<div><dt>" + W.esc(row[0]) + "</dt><dd>" + W.esc(row[1]) + "</dd></div>";
+    }).join("") + "</dl>";
+  }
+
+  function relatedSold(product) {
+    var sold = cfg.products.filter(function (item) { return item.sold; });
+    var index = 0;
+    sold.forEach(function (item, i) { if (item.id === product.id) index = i; });
+    var out = [];
+    var i;
+    for (i = 1; i < sold.length && out.length < 4; i += 1) {
+      out.push(sold[(index + i) % sold.length]);
+    }
+    return out;
+  }
+
+  function telegramProofBtn(product, className) {
+    if (!product.telegramPost) return "";
+    return '<a class="' + className + ' telegram-cta" href="' + W.esc(product.telegramPost) +
+      '" target="_blank" rel="noopener noreferrer">' + telegramIcon() + "Sold proof on Telegram</a>";
+  }
+
+  function renderSoldProduct(mount, product) {
+    var option = product.options[0];
+    document.title = product.name + " · Sold · WHB";
+    var album = imageOf(product);
+    var related = relatedSold(product);
+    var proof = product.proof
+      ? '<section class="sold-proof-block"><h2>Payment proof</h2>' +
+        '<button type="button" class="gallery-zoom" data-zoom="' + W.esc(product.proof) + '" data-alt="' +
+        W.esc(product.proofAlt || (product.name + " payment proof")) + '">' +
+        '<img src="' + W.esc(product.proof) + '" alt="' + W.esc(product.proofAlt || "Payment proof") +
+        '" loading="lazy" decoding="async"></button></section>'
+      : "";
+    var relatedHtml = related.length
+      ? '<section class="sold-related"><h2>More sold accounts</h2><div class="sold-related-grid">' +
+        related.map(function (item) {
+          return '<a class="sold-mini" href="product.html?id=' + encodeURIComponent(item.id) + '">' +
+            '<img src="' + W.esc(imageOf(item)) + '" alt="' + W.esc(item.name) + '" loading="lazy" decoding="async">' +
+            "<div><strong>" + W.esc(item.name) + '</strong><span class="muted">Sold for ' +
+            W.money(minPrice(item)) + "</span></div></a>";
+        }).join("") +
+        '</div><p class="muted" style="margin-top:12px"><a href="sold.html">See all sold accounts</a></p></section>'
+      : "";
+    mount.innerHTML =
+      '<p class="crumbs"><a href="index.html">Home</a> / <a href="sold.html">Sold accounts</a> / ' +
+      W.esc(product.name) + "</p>" +
+      '<div class="product-layout sold-product">' +
+        '<div class="sold-hero-gallery"><button type="button" class="gallery-zoom" data-zoom="' +
+        W.esc(album) + '" data-alt="' + W.esc(product.imageAlt || product.name) + '">' +
+        '<img src="' + W.esc(album) + '" alt="' + W.esc(product.imageAlt || product.name) +
+        '" decoding="async" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'">' +
+        '<span class="gallery-zoom-hint">Tap to enlarge</span></button></div>' +
+        '<div class="sold-product__info">' +
+          '<span class="sold-badge-lg">SOLD</span>' +
+          "<h1>" + W.esc(product.name) + "</h1>" +
+          soldSpecList(product, option) +
+          '<div class="buy-row">' +
+            telegramProofBtn(product, "btn btn-primary") +
+            '<a class="btn btn-ghost" href="index.html#catalog">Browse in-stock items</a>' +
+            '<a class="btn btn-light" href="' + W.esc(cfg.telegram.url) + '" target="_blank" rel="noopener noreferrer">' +
+            telegramIcon() + "Open @WHBCodm</a></div>" +
+        "</div></div>" +
+      proof +
+      '<div class="split" style="margin-top:28px"><section class="prose"><h2>About this account</h2>' +
+      product.paragraphs.map(function (para) { return "<p>" + W.esc(para) + "</p>"; }).join("") +
+      "</section><section class=\"panel\"><h2>Included</h2><ul>" +
+      product.includes.map(function (item) { return "<li>" + W.esc(item) + "</li>"; }).join("") +
+      "</ul><h2>Delivery</h2><ul>" +
+      product.delivery.map(function (item) { return "<li>" + W.esc(item) + "</li>"; }).join("") +
+      "</ul></section></div>" +
+      relatedHtml +
+      '<section class="sold-buy-cta"><h2>Looking for an account?</h2>' +
+      "<p>This listing is sold. Message the desk on Telegram or browse what is in stock now.</p>" +
+      '<div class="buy-row"><a class="btn btn-primary telegram-cta" href="' + W.esc(cfg.telegram.url) +
+      '" target="_blank" rel="noopener noreferrer">' + telegramIcon() + "Open @WHBCodm</a>" +
+      '<a class="btn btn-ghost" href="index.html#catalog">Browse in-stock items</a></div></section>';
+    bindZoom(mount);
+  }
+
+  function renderSoldGrid() {
+    var mount = document.getElementById("sold-root");
+    if (!mount) return;
+    var sold = cfg.products.filter(function (product) { return product.sold; });
+    var total = sold.reduce(function (sum, product) { return sum + minPrice(product); }, 0);
+    mount.innerHTML =
+      '<p class="crumbs"><a href="index.html">Home</a> / Sold accounts</p>' +
+      '<div class="sold-page-head"><div><p class="eyebrow">Proof board</p>' +
+      "<h1>Sold CODM NFA accounts</h1>" +
+      '<p class="lede">Each listing is sold. Open one for screenshots and its Telegram proof post.</p></div>' +
+      '<div class="sold-count"><span><strong>' + sold.length + "</strong><small>Accounts sold</small></span>" +
+      "<span><strong>" + W.money(total) + "</strong><small>Total sold</small></span></div></div>" +
+      '<div class="product-grid" id="sold-grid">' + sold.map(cardHtml).join("") + "</div>" +
+      '<section class="sold-buy-cta" style="margin-top:28px"><h2>Want one like these?</h2>' +
+      "<p>Message @WHBCodm or browse the in-stock services on the shop.</p>" +
+      '<div class="buy-row"><a class="btn btn-primary telegram-cta" href="' + W.esc(cfg.telegram.url) +
+      '" target="_blank" rel="noopener noreferrer">' + telegramIcon() + "Open @WHBCodm</a>" +
+      '<a class="btn btn-ghost" href="index.html#catalog">Browse in-stock items</a></div></section>';
+  }
+
   function renderProduct() {
     var mount = document.getElementById("product-root");
     if (!mount) return;
@@ -287,6 +438,21 @@
     var product = W.productById(params.get("id") || cfg.products[0].id);
     if (!product) {
       mount.innerHTML = '<div class="empty"><p>That service is not in js/config.js.</p><a class="btn btn-primary" href="index.html">Back home</a></div>';
+      return;
+    }
+    if (product.sold) {
+      renderSoldProduct(mount, product);
+      injectLd({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        description: product.blurb,
+        brand: cfg.brand,
+        offers: product.options.map(function (option) {
+          return { "@type": "Offer", price: option.price, priceCurrency: cfg.currency, name: option.name,
+            availability: "https://schema.org/SoldOut" };
+        })
+      });
       return;
     }
     var selected = product.options[0].id;
@@ -523,6 +689,7 @@
   window.WGB_PAGE.refresh = function () {
     renderGrid();
     if (page === "product") renderProduct();
+  if (page === "sold") renderSoldGrid();
     if (page === "checkout" && document.getElementById("checkout-form")) renderCheckout(readContact());
   };
 
@@ -542,6 +709,7 @@
     if (hash === "quick" && cfg.products[0]) openQuick(cfg.products[0].id);
   }
   if (page === "product") renderProduct();
+  if (page === "sold") renderSoldGrid();
   if (page === "checkout") {
     renderCheckout();
     window.WGB_PAGE.cartChanged = function () {
