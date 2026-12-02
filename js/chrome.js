@@ -246,6 +246,10 @@
   function addLine(productId, optionId, qty, opts) {
     var product = productById(productId);
     var option = optionOf(product, optionId);
+    if (product && product.sold) {
+      toast("That account is sold.");
+      return;
+    }
     var amount = Math.max(1, Math.min(5, Number(qty) || 1));
     if (!product || !option) {
       toast("That tier is missing from config.js.");

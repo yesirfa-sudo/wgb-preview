@@ -92,25 +92,28 @@
     function price(product) { return minPrice(product); }
     if (state.sort === "price-asc") list.sort(function (a, b) { return price(a) - price(b); });
     else if (state.sort === "price-desc") list.sort(function (a, b) { return price(b) - price(a); });
-    else if (state.sort === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name); });
-    else list.sort(function (a, b) { return Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name); });
+    else if (state.sort === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
+    else list.sort(function (a, b) { return Number(Boolean(a.sold)) - Number(Boolean(b.sold)) || Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name, undefined, { numeric: true }); });
     return list;
   }
 
   function cardHtml(product) {
     var href = "product.html?id=" + encodeURIComponent(product.id);
     return (
-      '<article class="card">' +
-        '<a class="card-media" href="' + href + '">' +
+      '<article class="card' + (product.sold ? " is-sold" : "") + '">' +
+        '<a class="card-media" href="' + href + '">' + (product.sold ? '<span class="sold-ribbon">SOLD</span>' : "") +
           '<img src="' + W.esc(imageOf(product)) + '" alt="' + W.esc(product.imageAlt || product.name) + '" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'">' +
-          '<span class="card-view">View service</span></a>' +
+          '<span class="card-view">' + (product.sold ? "View sold account" : "View service") + '</span></a>' +
         '<div class="card-body"><div class="card-top"><span class="badge">' + W.esc(product.badge || "Service") +
           '</span><span class="stock">' + W.esc(product.stockLabel || "") + "</span></div>" +
           '<h3><a href="' + href + '">' + W.esc(product.name) + "</a></h3>" +
           '<p class="muted">' + W.esc(product.blurb) + "</p>" +
-          '<div class="card-foot"><span class="price">From ' + W.money(minPrice(product)) + "</span>" +
-          '<button class="btn btn-ghost btn-small" type="button" data-action="quick" data-product="' + W.esc(product.id) + '">Options</button>' +
-        "</div></div></article>"
+          (product.sold
+            ? '<div class="card-foot"><span class="price">Sold for ' + W.money(minPrice(product)) + "</span>" +
+              '<button class="btn btn-ghost btn-small" type="button" disabled aria-disabled="true">Sold out</button></div></div></article>'
+            : '<div class="card-foot"><span class="price">From ' + W.money(minPrice(product)) + "</span>" +
+              '<button class="btn btn-ghost btn-small" type="button" data-action="quick" data-product="' + W.esc(product.id) + '">Options</button>' +
+              "</div></div></article>")
     );
   }
 
@@ -219,12 +222,12 @@
     mount.innerHTML =
       '<div class="quick-media"><img src="' + W.esc(imageOf(product)) + '" alt="' + W.esc(product.imageAlt || product.name) + '" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'"></div>' +
       '<p class="muted">' + W.esc(product.blurb) + "</p>" +
-      product.options.map(function (option) {
+      (product.sold ? '<p class="sold-note"><span class="badge sold-badge">SOLD</span> ' + W.esc(product.stockLabel) + " for " + W.money(minPrice(product)) + ". Not available.</p>" : product.options.map(function (option) {
         return '<button class="option" type="button" data-action="add" data-product="' + W.esc(product.id) +
           '" data-option="' + W.esc(option.id) + '" data-qty="1"><span class="spread"><strong>' +
           W.esc(option.name) + "</strong><span>" + W.money(option.price) + "</span></span><small>" +
           W.esc(option.note) + "</small></button>";
-      }).join("") +
+      }).join("")) +
       '<a class="btn btn-ghost" href="product.html?id=' + encodeURIComponent(product.id) + '">Open the full page</a>';
     W.openLayer("quick");
   }
@@ -303,27 +306,33 @@
       mount.innerHTML =
         '<p class="crumbs"><a href="index.html">Home</a> / <a href="index.html#catalog">' + W.esc(categoryLabel(product.category)) +
         "</a> / " + W.esc(product.name) + "</p>" +
-        '<div class="product-layout"><div class="gallery"><img src="' + W.esc(imageOf(product)) + '" alt="' +
+        '<div class="product-layout"><div class="gallery' + (product.sold ? " is-sold" : "") + '"><img src="' + W.esc(imageOf(product)) + '" alt="' +
         W.esc(product.imageAlt || product.name) + '" onerror="this.onerror=null;this.src=\'assets/placeholder.svg\'"></div><div data-selected-option="' + W.esc(selected) + '">' +
-        '<span class="badge">' + W.esc(product.badge || "Service") + "</span>" +
+        '<span class="badge' + (product.sold ? " sold-badge" : "") + '">' + W.esc(product.badge || "Service") + "</span>" +
         "<h1 class=\"page-hero\" style=\"padding:8px 0 0\">" + W.esc(product.name) + "</h1>" +
-        '<p class="price" style="font-size:28px;margin:8px 0">' + W.money(option.price) + "</p>" +
-        '<p class="muted">' + W.esc(product.stockLabel || "") + " · " + W.esc(option.note) + "</p>" +
-        '<div id="option-list">' + optionButtons() + "</div>" +
+        '<p class="price" style="font-size:28px;margin:8px 0">' + (product.sold ? "Sold for " : "") + W.money(option.price) + "</p>" +
+        '<p class="muted">' + W.esc(product.stockLabel || "") + (product.sold ? "" : " · " + W.esc(option.note)) + "</p>" +
+        (product.sold
+          ? '<div class="sold-panel"><strong>SOLD</strong><span>Sold for ' + W.money(option.price) + " on " + W.esc(product.soldDate) +
+            '. This account is no longer available.</span></div>' +
+            '<div class="buy-row"><button class="btn btn-primary" type="button" disabled aria-disabled="true">Sold out</button>' +
+            '<a class="btn btn-ghost" href="index.html#catalog">Browse more</a>' +
+            '<a class="btn btn-light" href="' + W.esc(cfg.support.url) + '" rel="noopener">Ask on Telegram</a></div></div></div>'
+          : '<div id="option-list">' + optionButtons() + "</div>" +
         '<label class="field" for="qty">Quantity<input id="qty" type="number" min="1" max="5" value="1"></label>' +
         '<div class="buy-row"><button class="btn btn-primary" type="button" data-action="add" data-product="' +
         W.esc(product.id) + '" data-qty-input="qty">Add to cart</button>' +
         '<button class="btn btn-light" type="button" data-action="buy" data-product="' + W.esc(product.id) +
         '" data-qty-input="qty">Buy now</button>' +
-        '<button class="btn btn-ghost" type="button" data-action="open-pay">Payment methods</button></div></div></div>' +
-        '<div class="split" style="margin-top:22px"><section class="prose"><h2>About this service</h2>' +
+        '<button class="btn btn-ghost" type="button" data-action="open-pay">Payment methods</button></div></div></div>') +
+        '<div class="split" style="margin-top:22px"><section class="prose"><h2>' + (product.sold ? "About this account" : "About this service") + '</h2>' +
         product.paragraphs.map(function (para) { return "<p>" + W.esc(para) + "</p>"; }).join("") +
         "</section><section class=\"panel\"><h2>Included</h2><ul>" +
         product.includes.map(function (item) { return "<li>" + W.esc(item) + "</li>"; }).join("") +
         "</ul><h2>Delivery</h2><ul>" +
         product.delivery.map(function (item) { return "<li>" + W.esc(item) + "</li>"; }).join("") +
         "</ul></section></div>" +
-        '<p class="editor-note">Edit this service’s name, price, and description in js/config.js. The photo is ' + W.esc(product.image) + '.</p>';
+        (product.sold ? "" : '<p class="editor-note">Edit this service’s name, price, and description in js/config.js. The photo is ' + W.esc(product.image) + '.</p>');
       var list = document.getElementById("option-list");
       if (list) {
         list.addEventListener("click", function (event) {
@@ -342,7 +351,8 @@
       description: product.blurb,
       brand: cfg.brand,
       offers: product.options.map(function (option) {
-        return { "@type": "Offer", price: option.price, priceCurrency: cfg.currency, name: option.name };
+        return { "@type": "Offer", price: option.price, priceCurrency: cfg.currency, name: option.name,
+          availability: product.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock" };
       })
     };
     injectLd(data);
