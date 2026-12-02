@@ -1,5 +1,6 @@
-/* Text-only sold-account strip. Each chip is a real link to that
-   account's product page (album, details, and payment proof when we have it). */
+/* Two-row text strip: sold accounts on top, current in-stock products below.
+   Each chip links to its product page. Hover (or a first tap on touch)
+   shows a preview card; a click / second tap opens the listing. */
 (function () {
   "use strict";
 
@@ -11,22 +12,42 @@
       .replace(/"/g, "&quot;");
   }
 
-  function lineOf(product) {
-    var price = product.options && product.options[0] ? product.options[0].price : "";
-    var parts = [
-      "SOLD — " + product.name,
-      product.blurb || "",
-      price === "" ? "" : "$" + price,
-      product.soldDate || ""
-    ].filter(Boolean);
-    return parts.join(" | ");
+  function priceOf(product) {
+    return product.options && product.options[0] ? product.options[0].price : "";
   }
 
-  function chip(product) {
-    var href = "product.html?id=" + encodeURIComponent(product.id);
+  function categoryLabel(cfg, id) {
+    var list = (cfg && cfg.categories) || [];
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      if (list[i].id === id) return list[i].label;
+    }
+    return id || "";
+  }
+
+  function lineOf(product, cfg) {
+    var price = priceOf(product);
+    var money = price === "" ? "" : "$" + price;
+    if (product.sold) {
+      return ["SOLD — " + product.name, product.blurb || "", money, product.soldDate || ""]
+        .filter(Boolean)
+        .join(" | ");
+    }
+    var stat = [categoryLabel(cfg, product.category), product.stockStatus === "available" ? "available" : (product.stockLabel || "")]
+      .filter(Boolean)
+      .join(" · ");
+    return ["IN STOCK — " + product.name, stat, money].filter(Boolean).join(" | ");
+  }
+
+  function hrefOf(product) {
+    return "product.html?id=" + encodeURIComponent(product.id);
+  }
+
+  function chipHtml(product, cfg) {
+    var kind = product.sold ? "sold" : "stock";
     return (
-      '<a class="sold-strip__chip" href="' + esc(href) + '">' +
-        esc(lineOf(product)) +
+      '<a class="sold-strip__chip is-' + kind + '" href="' + esc(hrefOf(product)) + '" data-product="' + esc(product.id) + '">' +
+        esc(lineOf(product, cfg)) +
       "</a>"
     );
   }
@@ -41,31 +62,163 @@
     row.appendChild(track);
   }
 
+  function previewHtml(product, cfg) {
+    var price = priceOf(product);
+    var money = price === "" ? "" : "$" + price;
+    var photos = '<img src="' + esc(product.image) + '" alt="">';
+    var photoClass = "strip-preview__photos";
+    if (product.sold && product.proof) {
+      photos += '<img src="' + esc(product.proof) + '" alt="">';
+      photoClass += " has-proof";
+    }
+    var status = product.sold
+      ? "Sold" + (product.soldDate ? " " + product.soldDate : "") + (money ? " · " + money : "")
+      : (product.stockLabel || "Available") + (money ? " · " + money : "");
+    var stat = product.sold ? (product.blurb || "") : categoryLabel(cfg, product.category);
+    return (
+      '<div class="strip-preview__photos' + (product.proof ? " has-proof" : "") + '">' + photos + "</div>" +
+      '<span class="badge ' + (product.sold ? "sold-badge" : "stock-badge") + '">' +
+        (product.sold ? "SOLD" : "IN STOCK") +
+      "</span>" +
+      "<strong>" + esc(product.name) + "</strong>" +
+      (stat ? '<p class="muted">' + esc(stat) + "</p>" : "") +
+      '<p class="strip-preview__status">' + esc(status) + "</p>" +
+      '<a class="btn btn-primary btn-small strip-preview__cta" href="' + esc(hrefOf(product)) + '">View listing</a>'
+    );
+  }
+
+  function placePreview(preview, anchor) {
+    var rect = anchor.getBoundingClientRect();
+    var width = Math.min(360, window.innerWidth - 24);
+    preview.style.width = width + "px";
+    preview.style.visibility = "hidden";
+    preview.hidden = false;
+    var height = preview.getBoundingClientRect().height;
+    var left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+    var top = rect.bottom + 10;
+    if (top + height + 12 > window.innerHeight && rect.top - height - 10 > 12) {
+      top = rect.top - height - 10;
+    }
+    preview.style.left = left + "px";
+    preview.style.top = Math.max(12, top) + "px";
+    preview.style.visibility = "visible";
+  }
+
+  function coarsePointer() {
+    return !!(window.matchMedia && window.matchMedia("(hover: none)").matches);
+  }
+
   function init() {
     var mount = document.getElementById("sold-strip");
     var cfg = window.WGB_CONFIG;
     if (!mount || !cfg || !Array.isArray(cfg.products)) return;
 
     var sold = cfg.products.filter(function (product) { return product.sold; });
-    if (!sold.length) return;
+    var stock = cfg.products.filter(function (product) { return !product.sold; });
+    if (!sold.length && !stock.length) return;
 
-    var html = sold.map(chip).join("");
-    var copies = sold.length < 8 ? 4 : 2;
+    var byId = {};
+    cfg.products.forEach(function (product) { byId[product.id] = product; });
+
     mount.classList.add("sold-strip");
     mount.innerHTML =
-      '<div class="sold-strip__viewport" aria-label="Sold CODM NFA accounts">' +
-        '<div class="sold-strip__row sold-strip__row--a"></div>' +
-        '<div class="sold-strip__row sold-strip__row--b"></div>' +
+      '<div class="sold-strip__viewport" aria-label="Sold accounts and current stock">' +
+        '<div class="sold-strip__row sold-strip__row--a" data-row="sold"></div>' +
+        '<div class="sold-strip__row sold-strip__row--b" data-row="stock"></div>' +
       "</div>";
 
-    fillRow(mount.querySelector(".sold-strip__row--a"), html, copies);
-    var mid = Math.ceil(sold.length / 2);
-    var rotated = sold.slice(mid).concat(sold.slice(0, mid)).map(chip).join("");
-    fillRow(mount.querySelector(".sold-strip__row--b"), rotated, copies);
+    if (sold.length) {
+      fillRow(mount.querySelector(".sold-strip__row--a"), sold.map(function (p) { return chipHtml(p, cfg); }).join(""), sold.length < 8 ? 4 : 2);
+    }
+    if (stock.length) {
+      fillRow(mount.querySelector(".sold-strip__row--b"), stock.map(function (p) { return chipHtml(p, cfg); }).join(""), Math.max(4, Math.ceil(16 / stock.length)));
+    }
 
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       mount.classList.add("is-static");
     }
+
+    var preview = document.createElement("div");
+    preview.className = "strip-preview";
+    preview.hidden = true;
+    preview.setAttribute("role", "dialog");
+    preview.setAttribute("aria-label", "Account preview");
+    document.body.appendChild(preview);
+
+    var openId = null;
+    var hideTimer = null;
+
+    function cancelHide() {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    }
+
+    function hidePreview() {
+      cancelHide();
+      openId = null;
+      preview.hidden = true;
+      preview.innerHTML = "";
+      mount.classList.remove("is-paused");
+    }
+
+    function scheduleHide() {
+      cancelHide();
+      hideTimer = setTimeout(hidePreview, 160);
+    }
+
+    function showPreview(anchor) {
+      var product = byId[anchor.getAttribute("data-product")];
+      if (!product) return;
+      cancelHide();
+      openId = product.id;
+      preview.innerHTML = previewHtml(product, cfg);
+      mount.classList.add("is-paused");
+      placePreview(preview, anchor);
+    }
+
+    mount.addEventListener("mouseenter", function (event) {
+      var chip = event.target.closest(".sold-strip__chip");
+      if (!chip || coarsePointer()) return;
+      showPreview(chip);
+    }, true);
+
+    mount.addEventListener("mouseleave", function (event) {
+      var chip = event.target.closest(".sold-strip__chip");
+      if (!chip || coarsePointer()) return;
+      scheduleHide();
+    }, true);
+
+    preview.addEventListener("mouseenter", cancelHide);
+    preview.addEventListener("mouseleave", function () {
+      if (!coarsePointer()) scheduleHide();
+    });
+
+    mount.addEventListener("click", function (event) {
+      var chip = event.target.closest(".sold-strip__chip");
+      if (!chip) return;
+      if (!coarsePointer()) return;
+      var id = chip.getAttribute("data-product");
+      if (openId !== id) {
+        event.preventDefault();
+        showPreview(chip);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!openId) return;
+      if (event.target.closest(".strip-preview") || event.target.closest(".sold-strip__chip")) return;
+      hidePreview();
+    });
+
+    window.addEventListener("scroll", function () {
+      if (openId) hidePreview();
+    }, true);
+    window.addEventListener("resize", function () {
+      if (openId) hidePreview();
+    });
   }
 
   if (document.readyState === "loading") {

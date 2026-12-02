@@ -422,10 +422,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   display: flex;
   gap: 12px;
   width: max-content;
-  animation: sold-strip-scroll 80s linear infinite;
+  animation: sold-strip-scroll 240s linear infinite;
 }
-.sold-strip__row--b .sold-strip__track { animation-duration: 96s; animation-direction: reverse; }
-.sold-strip:hover .sold-strip__track, .sold-strip:focus-within .sold-strip__track { animation-play-state: paused; }
+.sold-strip__row--b .sold-strip__track { animation-duration: 288s; animation-direction: reverse; }
+.sold-strip:hover .sold-strip__track, .sold-strip:focus-within .sold-strip__track, .sold-strip.is-paused .sold-strip__track { animation-play-state: paused; }
 .sold-strip.is-static .sold-strip__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
 .sold-strip.is-static .sold-strip__row { mask-image: none; overflow: visible; }
 @keyframes sold-strip-scroll {
@@ -457,6 +457,28 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   color: #fff;
   outline: none;
 }
+.sold-strip__chip.is-stock:hover, .sold-strip__chip.is-stock:focus-visible {
+  border-color: #3cb88a;
+  background: rgba(60, 184, 138, 0.16);
+}
+.stock-badge { background: #1e8a62; color: #fff; }
+.strip-preview {
+  position: fixed; z-index: 200; width: min(360px, calc(100vw - 24px));
+  padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(14, 16, 20, 0.98); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  display: grid; gap: 8px;
+}
+.strip-preview[hidden] { display: none; }
+.strip-preview__photos { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.strip-preview__photos.has-proof { grid-template-columns: 1fr 1fr; }
+.strip-preview__photos img {
+  width: 100%; height: 148px; object-fit: cover; object-position: top center;
+  border-radius: 8px; background: #0c0e12; display: block;
+}
+.strip-preview .badge { justify-self: start; }
+.strip-preview strong { font-family: var(--display); font-size: 20px; letter-spacing: -0.03em; }
+.strip-preview__status { font-weight: 700; }
+.strip-preview__cta { justify-self: start; margin-top: 4px; }
 .sold-gallery { display: grid; gap: 14px; }
 .sold-gallery figure { margin: 0; }
 .sold-gallery figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }

@@ -9,8 +9,8 @@
  *   VouchMarquee.init({
  *     mount: '#vouches',          // selector or Element (required)
  *     data: './vouches.json',     // URL string or already-parsed array (required)
- *     speed: 52,                  // row 1 px/s (default 52)
- *     speedAlt: 44,               // row 2 px/s (default 44)
+ *     speed: 17,                  // row 1 px/s (default 17, ~3x slower than 52)
+ *     speedAlt: 15,               // row 2 px/s (default 15, ~3x slower than 44)
  *     cardWidth: 640,             // px (default 640)
  *     gap: 20,                    // px (default 20)
  *     pauseOnHover: true          // default true
@@ -28,8 +28,8 @@
   "use strict";
 
   var DEFAULTS = {
-    speed: 52,
-    speedAlt: 44,
+    speed: 17,
+    speedAlt: 15,
     cardWidth: 640,
     gap: 20,
     pauseOnHover: true

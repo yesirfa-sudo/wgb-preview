@@ -28,7 +28,9 @@
     window.VouchMarquee.init({
       mount: mount,
       data: embedded || "vouches.json",
-      cardWidth: 640
+      cardWidth: 640,
+      speed: 17,
+      speedAlt: 15
     }).catch(function (err) {
       console.error(err);
     });
